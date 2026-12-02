@@ -1,60 +1,122 @@
-<<<<<<< HEAD
-# sv
+# Student Achievement and Portfolio System
 
-Everything you need to build a Svelte project, powered by [`sv`](https://github.com/sveltejs/cli).
+A web-based platform designed to manage, document, and showcase student achievements, academic accomplishments, and personal portfolios in a centralized environment.
 
-## Creating a project
+## Overview
 
-If you're seeing this, you've probably already done this step. Congrats!
+**Student Achievement and Portfolio System** is a web application developed to provide a structured platform for students to record, manage, and present their achievements.
 
-```sh
-# create a new project
-npx sv create my-app
+The system aims to make student accomplishments more accessible, organized, and easier to track. It also serves as a digital portfolio that can represent students' academic journeys, skills, experiences, and extracurricular contributions.
+
+## Objectives
+
+- Centralize student achievement records in a single platform.
+- Provide a structured way to document academic and non-academic accomplishments.
+- Build a digital portfolio to showcase students' competencies and experiences.
+- Improve the accessibility and organization of student achievement information.
+- Support the development and recognition of student potential.
+
+## Tech Stack
+
+The project is built using the following technologies:
+
+| Technology | Purpose |
+|---|---|
+| SvelteKit | Frontend framework |
+| TypeScript | Type-safe development |
+| Tailwind CSS | Styling and responsive UI |
+| Bun | JavaScript runtime and package manager |
+
+## Project Structure
+
+```text
+web-student-achievement-and-portfolio-system/
+├── src/
+│   ├── lib/
+│   └── routes/
+├── static/
+├── package.json
+├── svelte.config.js
+├── tsconfig.json
+└── vite.config.ts
 ```
 
-To recreate this project with the same configuration:
+## Getting Started
 
-```sh
-# recreate this project
-bun x sv@1.7.1 create --template minimal --types ts --add playwright="demo:no" tailwindcss="plugins:typography" --install bun achievement
+### Prerequisites
+
+Make sure you have the following installed:
+
+- [Bun](https://bun.sh/)
+- [Git](https://git-scm.com/)
+- A code editor (e.g. Visual Studio Code)
+
+### Installation
+
+1. Clone the repository:
+
+```bash
+git clone https://github.com/USERNAME/web-student-achievement-and-portfolio-system.git
 ```
 
-## Adding features
+2. Navigate to the project directory:
 
-Add features to your project with `sv add`:
-
-```sh
-npx sv add
+```bash
+cd web-student-achievement-and-portfolio-system
 ```
 
-For example, to add Tailwind CSS:
+3. Install dependencies:
 
-```sh
-npx sv add tailwindcss
+```bash
+bun install
 ```
 
-## Developing
+### Development
 
-Once you've created a project and installed dependencies with `npm install` (or `pnpm install` or `yarn`), start a development server:
+Start the development server:
 
-```sh
-npm run dev
-
-# or start the server and open the app in a new browser tab
-npm run dev -- --open
+```bash
+bun run dev
 ```
 
-## Building
+To automatically open the application in your browser:
 
-To create a production version of your app:
-
-```sh
-npm run build
+```bash
+bun run dev -- --open
 ```
 
-You can preview the production build with `npm run preview`.
+### Production Build
 
-> To deploy your app, you may need to install an [adapter](https://svelte.dev/docs/kit/adapters) for your target environment.
-=======
-# web-student-achievement-and-portfolio-system
->>>>>>> 1f9122e5a5639b08cdc5c783ccc64b21abf80bb4
+Build the application for production:
+
+```bash
+bun run build
+```
+
+Preview the production build:
+
+```bash
+bun run preview
+```
+
+## Development Status
+
+This project is currently under development. Features, architecture, and documentation may evolve as development progresses.
+
+## Contribution
+
+Contributions, suggestions, and improvements are welcome.
+
+If you would like to contribute:
+
+1. Fork the repository.
+2. Create a new feature branch.
+3. Commit your changes.
+4. Push your branch.
+5. Open a Pull Request.
+
+
+
+**Student Achievement and Portfolio System**
+
+*Recognize Potential. Document Achievements. Inspire Others.*

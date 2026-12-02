@@ -1,23 +1,23 @@
 <script lang="ts">
-	// kode TypeScript di sini
+	
 </script>
 
+<svelte:head>
+	<title>Mahasiswa Berprestasi</title>
+</svelte:head>
 
-<div class="min-h-screen flex flex-col items-center justify-center text-center px-4">
-	<h1 class="text-5xl font-bold">
-		Halo mahasiswa berprestasi
-	</h1>
+<main class="mx-auto grid min-h-screen max-w-6xl items-center gap-14 px-6 py-16 lg:grid-cols-2 lg:gap-20">
+	<section class="text-left">
+		<h1 class="font-display text-5xl leading-[1.05] font-extrabold tracking-tight sm:text-6xl">
+			Halo, mahasiswa berprestasi
+		</h1>
 
-	<h2 class="mt-4 text-lg text-gray-600">
-		Kenali Potensimu, Ukir Prestasimu, Inspirasi Sesamamu.
-	</h2>
+		<p class="mt-6 max-w-md text-lg leading-relaxed text-muted">
+			Masuk untuk melihat pencapaianmu dan pencapaian mahasiswa lain.
+		</p>
 
-	<div class="mt-8">
-		<a
-			href="/"
-			class="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-lg font-semibold transition duration-300"
-		>
-			Masuk
-		</a>
-	</div>
-</div>
+		<a href="/" class="btn-primary mt-8">Masuk</a>
+	</section>
+
+
+</main>
