@@ -27,3 +27,6 @@ test-results
 
 # Editor
 .vscode
+
+# NPM
+.npmrc
