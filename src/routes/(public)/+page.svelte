@@ -1,5 +1,6 @@
 <script lang="ts">
-	
+	import type { PageData } from './$types';
+	let { data }: { data: PageData } = $props();
 </script>
 
 <svelte:head>
@@ -13,11 +14,14 @@
 		</h1>
 
 		<p class="mt-6 max-w-md text-lg leading-relaxed text-muted">
-			Masuk untuk melihat pencapaianmu dan pencapaian mahasiswa lain.
+			Catat prestasi dan pengalamanmu, lalu bagikan portofolio yang sudah kamu verifikasi.
 		</p>
 
-		<a href="/" class="btn-primary mt-8">Masuk</a>
+		<a href={data.user ? '/dashboard' : '/login'} class="btn-primary mt-8">
+			{data.user ? 'Ke Dashboard' : 'Masuk'}
+		</a>
+		<a href="/portfolio" class="ml-4 mt-8 inline-flex font-semibold text-emerald-800">
+			Jelajahi portofolio
+		</a>
 	</section>
-
-
 </main>

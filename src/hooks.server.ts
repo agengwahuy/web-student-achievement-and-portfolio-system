@@ -1,0 +1,73 @@
+import { error, redirect } from '@sveltejs/kit';
+import type { Handle, HandleServerError } from '@sveltejs/kit/hooks';
+import { and, eq, gt } from 'drizzle-orm';
+import { db } from '$lib/server/db';
+import { sessions, students, users } from '$lib/server/db/schema';
+import { hashSessionToken } from '$lib/server/auth';
+
+function guardRoute(routeId: string | null, locals: App.Locals) {
+	if (!routeId) return;
+	if (
+		locals.user &&
+		(routeId === '/(public)/login' || routeId === '/(public)/register')
+	) {
+		throw redirect(303, '/dashboard');
+	}
+	if (!routeId.startsWith('/(app)')) return;
+	if (!locals.user) throw redirect(303, '/login');
+	if (
+		(routeId === '/(app)/admin' || routeId.startsWith('/(app)/admin/')) &&
+		locals.user.role !== 'admin'
+	) {
+		throw error(403, 'Akses ditolak');
+	}
+	if (
+		(routeId === '/(app)/(student)' ||
+			routeId.startsWith('/(app)/(student)/')) &&
+		!locals.student
+	) {
+		throw error(403, 'Akses ditolak');
+	}
+}
+
+export const handle: Handle = async ({ event, resolve }) => {
+	event.locals.user = null;
+	event.locals.student = null;
+
+	const token = event.cookies.get('session');
+	if (token) {
+		const rows = await db
+			.select()
+			.from(sessions)
+			.innerJoin(users, eq(sessions.userId, users.id))
+			.leftJoin(students, eq(students.userId, users.id))
+			.where(
+				and(
+					eq(sessions.id, hashSessionToken(token)),
+					gt(sessions.expiresAt, new Date())
+				)
+			)
+			.limit(1);
+
+		const row = rows[0];
+		if (row) {
+			event.locals.user = row.users;
+			event.locals.student = row.students;
+		} else {
+			event.cookies.delete('session', { path: '/' });
+		}
+	}
+
+	guardRoute(event.route.id, event.locals);
+	return resolve(event);
+};
+
+export const handleError: HandleServerError = ({
+	error: cause,
+	event,
+	kind
+}) => {
+	if (kind !== 'unknown') return;
+	console.error('Unhandled server error', event.url.pathname, cause);
+	return { message: 'Terjadi kesalahan pada server.' };
+};

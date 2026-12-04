@@ -1,39 +1,82 @@
 # Student Achievement and Portfolio System
 
-A web-based platform designed to manage, document, and showcase student achievements, academic accomplishments, and personal portfolios in a centralized environment.
+A web-based platform designed to manage, document, verify, and showcase student achievements, academic accomplishments, and personal portfolios in a centralized environment.
 
 ## Overview
 
-**Student Achievement and Portfolio System** is a web application developed to provide a structured platform for students to record, manage, and present their achievements.
+**Student Achievement and Portfolio System** is a web application that gives students a structured place to record, manage, and present their achievements.
 
-The system aims to make student accomplishments more accessible, organized, and easier to track. It also serves as a digital portfolio that can represent students' academic journeys, skills, experiences, and extracurricular contributions.
+Every achievement must be backed by evidence (a certificate file and a clear credential link). Submissions are screened automatically, reviewed by an admin, and only verified achievements appear in a student's public portfolio. This keeps the portfolio trustworthy and easy to browse.
 
 ## Objectives
 
 - Centralize student achievement records in a single platform.
 - Provide a structured way to document academic and non-academic accomplishments.
+- Require verifiable evidence for every achievement.
+- Reduce admin workload by rejecting junk and duplicate submissions automatically.
 - Build a digital portfolio to showcase students' competencies and experiences.
-- Improve the accessibility and organization of student achievement information.
 - Support the development and recognition of student potential.
+
+## Key Features
+
+- **Student profile:** name, NIM, study program, faculty, photo, headline, and an "About me" section.
+- **Achievement management:** competition level, organizer, date, category, and rank.
+- **Mandatory evidence:** a certificate file (PDF/JPG/PNG/WebP) plus a credential link and an authenticity declaration.
+- **Automatic screening:** invalid input, gibberish text, shortened or non-specific links, and duplicate links or files are rejected before they reach the admin. Lower-confidence cases are flagged for the admin instead of blocked.
+- **Admin verification:** review queue sorted by risk flags, certificate preview, quick rejection reasons.
+- **Categories:** academic, non-academic, research, organization, competition, and community service.
+- **Search and filter:** by keyword, category, level, status, and year, with pagination.
+- **Digital portfolio:** profile, verified achievements (with the student's own story), organizations, trainings, and other activities.
+- **Guest and member views:** guests can browse public profiles; signed-in students can build their portfolio and submit achievements.
+
+## Access Model
+
+| Capability | Guest | Student | Admin |
+| --- | :---: | :---: | :---: |
+| Browse public portfolios | ✅ | ✅ | ✅ |
+| View a non-public portfolio | ❌ | Own only | ✅ |
+| Edit profile and portfolio content | ❌ | ✅ | ❌ |
+| Submit achievements with evidence | ❌ | ✅ | ❌ |
+| Download certificate documents | ❌ | Own only | ✅ |
+| Verify achievements | ❌ | ❌ | ✅ |
+
+Public pages never expose email addresses, phone numbers, or certificate documents.
 
 ## Tech Stack
 
-The project is built using the following technologies:
-
 | Technology | Purpose |
-|---|---|
-| SvelteKit | Frontend framework |
+| --- | --- |
+| SvelteKit (Svelte 5) | Full-stack web framework |
 | TypeScript | Type-safe development |
-| Tailwind CSS | Styling and responsive UI |
-| Bun | JavaScript runtime and package manager |
+| Tailwind CSS v4 | Styling and responsive UI |
+| SQLite (`better-sqlite3`) | Database |
+| Drizzle ORM | Schema, queries, and migrations |
+| Zod | Input validation |
+| `@node-rs/argon2` | Password hashing |
+| Node.js 22 LTS + npm | Runtime and package manager |
+| Vitest, ESLint, Prettier | Testing and code quality |
 
 ## Project Structure
 
 ```text
 web-student-achievement-and-portfolio-system/
 ├── src/
+│   ├── hooks.server.ts          # session handling and route guards
 │   ├── lib/
-│   └── routes/
+│   │   ├── components/          # layout/, ui/, portfolio/, achievements/
+│   │   ├── server/              # db/, auth, files, screening, queries/
+│   │   ├── constants.ts         # enums and UI labels
+│   │   └── validators.ts        # Zod schemas
+│   └── routes/                  # route groups do not change URLs
+│       ├── (public)/            # guests: landing, login, register, portfolio
+│       ├── (app)/               # signed-in users
+│       │   ├── dashboard/
+│       │   ├── (student)/       # profile, achievements, experiences
+│       │   └── admin/           # verification, students
+│       ├── files/               # authorized file download endpoints
+│       └── logout/
+├── scripts/seed.ts              # categories and admin account
+├── drizzle/                     # generated migrations
 ├── static/
 ├── package.json
 ├── svelte.config.js
@@ -45,9 +88,8 @@ web-student-achievement-and-portfolio-system/
 
 ### Prerequisites
 
-Make sure you have the following installed:
-
-- [Bun](https://bun.sh/)
+- [Node.js 22 LTS](https://nodejs.org/) (check with `node -v`)
+- npm (bundled with Node.js)
 - [Git](https://git-scm.com/)
 - A code editor (e.g. Visual Studio Code)
 
@@ -68,36 +110,87 @@ cd web-student-achievement-and-portfolio-system
 3. Install dependencies:
 
 ```bash
-bun install
+npm install
 ```
+
+4. Create a `.env` file in the project root:
+
+```env
+ORIGIN=http://localhost:3000
+BODY_SIZE_LIMIT=10M
+ADMIN_EMAIL=admin@kampus.ac.id
+ADMIN_PASSWORD=ChangeThisPassword123
+```
+
+`DATABASE_URL` (default `local.db`) and `UPLOAD_DIR` (default `./uploads`) are optional.
+
+5. Create the database and seed initial data:
+
+```bash
+npm run db:migrate
+npm run seed
+```
+
+The seed script creates the six achievement categories and the admin account from `ADMIN_EMAIL` and `ADMIN_PASSWORD`. It is safe to run more than once.
 
 ### Development
 
 Start the development server:
 
 ```bash
-bun run dev
+npm run dev
 ```
 
 To automatically open the application in your browser:
 
 ```bash
-bun run dev -- --open
+npm run dev -- --open
 ```
 
 ### Production Build
 
-Build the application for production:
+Build the application:
 
 ```bash
-bun run build
+npm run build
 ```
 
-Preview the production build:
+Run the production build (loads `.env` automatically):
 
 ```bash
-bun run preview
+npm start
 ```
+
+Notes for production:
+
+- Set `ORIGIN` to the exact URL users open in the browser, otherwise form submissions are rejected.
+- Keep `BODY_SIZE_LIMIT` at `10M` or higher, otherwise file uploads fail.
+- `local.db` and the `uploads/` folder hold all data. Back them up and keep them outside version control.
+- Change the default admin password before deploying.
+
+## Available Scripts
+
+| Script | Description |
+| --- | --- |
+| `npm run dev` | Start the development server |
+| `npm run build` | Create a production build |
+| `npm start` | Run the production build |
+| `npm run check` | Type-check with `svelte-check` |
+| `npm run lint` | Run Prettier and ESLint checks |
+| `npm run test` | Run unit tests (Vitest) |
+| `npm run verify` | Run `check`, `lint`, and `test` together |
+| `npm run db:generate` | Generate a migration after changing the schema |
+| `npm run db:migrate` | Apply migrations to the database |
+| `npm run seed` | Seed categories and the admin account |
+
+After changing `src/lib/server/db/schema.ts`, run `npm run db:generate` followed by `npm run db:migrate`.
+
+## Documentation
+
+Detailed specifications live in the project documentation:
+
+- `PANDUAN_STUDENT_ACHIEVEMENT_PORTFOLIO.md` — full build specification: database, submission and screening rules, upload handling, verification, and testing checklist.
+- `PROMPT_REFACTOR_STRUKTUR_ROUTE.md` — route structure (guest vs signed-in areas) and access rules.
 
 ## Development Status
 
@@ -111,12 +204,13 @@ If you would like to contribute:
 
 1. Fork the repository.
 2. Create a new feature branch.
-3. Commit your changes.
-4. Push your branch.
-5. Open a Pull Request.
+3. Make your changes and make sure `npm run verify` passes.
+4. Commit your changes.
+5. Push your branch.
+6. Open a Pull Request.
 
-
+---
 
 **Student Achievement and Portfolio System**
 
-*Recognize Potential. Document Achievements. Inspire Others.*
+_Recognize Potential. Document Achievements. Inspire Others._

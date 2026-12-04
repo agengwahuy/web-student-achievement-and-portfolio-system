@@ -2,11 +2,11 @@
 // for information about these interfaces
 declare global {
 	namespace App {
-		// interface Error {}
-		// interface Locals {}
-		// interface PageData {}
-		// interface PageState {}
-		// interface Platform {}
+		interface Locals {
+			user: typeof import('$lib/server/db/schema').users.$inferSelect | null;
+			student:
+				typeof import('$lib/server/db/schema').students.$inferSelect | null;
+		}
 	}
 }
 
