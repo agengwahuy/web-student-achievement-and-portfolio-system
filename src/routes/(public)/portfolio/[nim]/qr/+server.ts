@@ -1,10 +1,10 @@
 import { error } from '@sveltejs/kit';
 import QRCode from 'qrcode';
 import type { RequestHandler } from './$types';
-import { db } from '$lib/server/db';
-import { students } from '$lib/server/db/schema';
+import { db } from '#lib/server/db';
+import { students } from '#lib/server/db/schema';
 import { eq } from 'drizzle-orm';
-import { config } from '$lib/server/config';
+import { config } from '#lib/server/config';
 
 export const GET: RequestHandler = async ({ params }) => {
 	const student = db

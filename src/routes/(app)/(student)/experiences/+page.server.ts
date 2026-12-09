@@ -1,10 +1,10 @@
 import { error, fail, redirect } from '@sveltejs/kit';
 import { eq } from 'drizzle-orm';
 import type { Actions, PageServerLoad } from './$types';
-import { db } from '$lib/server/db';
-import { documents, experiences } from '$lib/server/db/schema';
-import { experienceSchema } from '$lib/validators';
-import { deleteLocalFile, saveDocument } from '$lib/server/files';
+import { db } from '#lib/server/db';
+import { documents, experiences } from '#lib/server/db/schema';
+import { experienceSchema } from '#lib/validators';
+import { deleteLocalFile, saveDocument } from '#lib/server/files';
 
 export const load: PageServerLoad = async ({ locals }) => {
 	if (!locals.student) return { experiences: [] };

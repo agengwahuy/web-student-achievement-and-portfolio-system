@@ -3,10 +3,10 @@
 declare global {
 	namespace App {
 		interface Locals {
-			user: typeof import('$lib/server/db/schema').users.$inferSelect | null;
+			user: typeof import('#lib/server/db/schema').users.$inferSelect | null;
 			student:
-				typeof import('$lib/server/db/schema').students.$inferSelect | null;
-			lang: import('$lib/i18n').Lang;
+				typeof import('#lib/server/db/schema').students.$inferSelect | null;
+			lang: import('#lib/i18n').Lang;
 		}
 	}
 }

@@ -1,12 +1,12 @@
 import { fail } from '@sveltejs/kit';
 import type { Actions } from './$types';
-import { db } from '$lib/server/db';
-import { users } from '$lib/server/db/schema';
+import { db } from '#lib/server/db';
+import { users } from '#lib/server/db/schema';
 import { eq } from 'drizzle-orm';
-import { issueToken } from '$lib/server/password-reset';
-import { sendMail } from '$lib/server/mailer';
-import { config } from '$lib/server/config';
-import { createRateLimiter } from '$lib/server/rate-limit';
+import { issueToken } from '#lib/server/password-reset';
+import { sendMail } from '#lib/server/mailer';
+import { config } from '#lib/server/config';
+import { createRateLimiter } from '#lib/server/rate-limit';
 
 const limiter = createRateLimiter({ max: 3, windowMs: 60 * 60 * 1000 });
 

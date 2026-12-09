@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
-	import StatusBadge from '$lib/components/ui/StatusBadge.svelte';
-	import { useT } from '$lib/i18n/context';
+	import StatusBadge from '#lib/components/ui/StatusBadge.svelte';
+	import { useT } from '#lib/i18n/context';
 	import type { ActionData, PageData } from './$types';
 	let { data, form }: { data: PageData; form: ActionData } = $props();
 	const t = useT();

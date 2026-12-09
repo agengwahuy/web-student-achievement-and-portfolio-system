@@ -1,10 +1,10 @@
 import { error, redirect } from '@sveltejs/kit';
 import type { Handle, HandleServerError } from '@sveltejs/kit/hooks';
 import { and, eq, gt } from 'drizzle-orm';
-import { db } from '$lib/server/db';
-import { sessions, students, users } from '$lib/server/db/schema';
-import { hashSessionToken } from '$lib/server/auth';
-import { detectLang } from '$lib/i18n';
+import { db } from '#lib/server/db';
+import { sessions, students, users } from '#lib/server/db/schema';
+import { hashSessionToken } from '#lib/server/auth';
+import { detectLang } from '#lib/i18n';
 
 function guardRoute(routeId: string | null, locals: App.Locals) {
 	if (!routeId) return;

@@ -1,11 +1,11 @@
 import { fail, redirect } from '@sveltejs/kit';
 import { eq } from 'drizzle-orm';
 import type { Actions } from './$types';
-import { loginSchema } from '$lib/validators';
-import { db } from '$lib/server/db';
-import { users } from '$lib/server/db/schema';
-import { createSession, verifyPassword } from '$lib/server/auth';
-import { createRateLimiter } from '$lib/server/rate-limit';
+import { loginSchema } from '#lib/validators';
+import { db } from '#lib/server/db';
+import { users } from '#lib/server/db/schema';
+import { createSession, verifyPassword } from '#lib/server/auth';
+import { createRateLimiter } from '#lib/server/rate-limit';
 
 const loginLimiter = createRateLimiter({ max: 5, windowMs: 10 * 60 * 1000 });
 

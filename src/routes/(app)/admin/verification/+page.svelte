@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { LABELS } from '$lib/constants';
+	import { LABELS } from '#lib/constants';
 	import type { PageData } from './$types';
 	let { data }: { data: PageData } = $props();
 </script>

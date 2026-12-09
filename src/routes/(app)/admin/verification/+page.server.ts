@@ -1,9 +1,9 @@
 import { and, asc, desc, eq, or, sql, type AnyColumn } from 'drizzle-orm';
 import type { PageServerLoad } from './$types';
-import { db } from '$lib/server/db';
-import { achievements, students } from '$lib/server/db/schema';
-import { requireStaff } from '$lib/server/guards';
-import { parseFlags } from '$lib/server/screening';
+import { db } from '#lib/server/db';
+import { achievements, students } from '#lib/server/db/schema';
+import { requireStaff } from '#lib/server/guards';
+import { parseFlags } from '#lib/server/screening';
 
 function escapeLike(value: string) {
 	return value.replace(/[\\%_]/g, '\\$&');

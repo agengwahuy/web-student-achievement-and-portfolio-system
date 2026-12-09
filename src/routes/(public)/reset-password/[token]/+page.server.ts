@@ -1,15 +1,15 @@
 import { eq } from 'drizzle-orm';
 import { fail, redirect } from '@sveltejs/kit';
 import type { Actions, PageServerLoad } from './$types';
-import { db } from '$lib/server/db';
+import { db } from '#lib/server/db';
 import {
 	activityLogs,
 	passwordResets,
 	sessions,
 	users
-} from '$lib/server/db/schema';
-import { findValidToken } from '$lib/server/password-reset';
-import { hashPassword } from '$lib/server/auth';
+} from '#lib/server/db/schema';
+import { findValidToken } from '#lib/server/password-reset';
+import { hashPassword } from '#lib/server/auth';
 
 export const load: PageServerLoad = ({ params }) => ({
 	valid: Boolean(findValidToken(params.token))

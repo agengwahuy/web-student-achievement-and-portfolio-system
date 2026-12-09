@@ -2,8 +2,8 @@ import ExcelJS from 'exceljs';
 import { eq, desc } from 'drizzle-orm';
 import { error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { db } from '$lib/server/db';
-import { achievements, categories, students } from '$lib/server/db/schema';
+import { db } from '#lib/server/db';
+import { achievements, categories, students } from '#lib/server/db/schema';
 
 function safeCell(value: string | number | null | undefined) {
 	if (value == null) return '';

@@ -1,9 +1,9 @@
 import { error } from '@sveltejs/kit';
 import { eq } from 'drizzle-orm';
 import type { RequestHandler } from './$types';
-import { db } from '$lib/server/db';
-import { achievements, documents, students } from '$lib/server/db/schema';
-import { streamLocalFile } from '$lib/server/files';
+import { db } from '#lib/server/db';
+import { achievements, documents, students } from '#lib/server/db/schema';
+import { streamLocalFile } from '#lib/server/files';
 
 export const GET: RequestHandler = async ({ params, locals }) => {
 	const id = Number(params.id);

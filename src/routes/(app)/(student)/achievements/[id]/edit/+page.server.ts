@@ -1,10 +1,10 @@
 import { fail, redirect } from '@sveltejs/kit';
 import type { Actions, PageServerLoad } from './$types';
-import { requireStudent, getOwnedAchievement } from '$lib/server/guards';
-import { db } from '$lib/server/db';
-import { categories } from '$lib/server/db/schema';
-import { parseStringFields } from '$lib/server/forms';
-import { updateAchievement } from '$lib/server/queries/submission';
+import { requireStudent, getOwnedAchievement } from '#lib/server/guards';
+import { db } from '#lib/server/db';
+import { categories } from '#lib/server/db/schema';
+import { parseStringFields } from '#lib/server/forms';
+import { updateAchievement } from '#lib/server/queries/submission';
 
 export const load: PageServerLoad = ({ params, locals }) => {
 	const student = requireStudent(locals);

@@ -1,5 +1,5 @@
 <script lang="ts">
-	import AppHeader from '$lib/components/layout/AppHeader.svelte';
+	import AppHeader from '#lib/components/layout/AppHeader.svelte';
 	import type { LayoutProps } from './$types';
 
 	let { children, data }: LayoutProps = $props();

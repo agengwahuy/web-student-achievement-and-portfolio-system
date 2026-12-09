@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
-	import FormField from '$lib/components/ui/FormField.svelte';
-	import { useT } from '$lib/i18n/context';
+	import FormField from '#lib/components/ui/FormField.svelte';
+	import { useT } from '#lib/i18n/context';
 
 	type Field =
 		| 'namaKegiatan'

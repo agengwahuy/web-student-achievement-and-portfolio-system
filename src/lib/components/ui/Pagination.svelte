@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { useT } from '$lib/i18n/context';
+	import { useT } from '#lib/i18n/context';
 	let {
 		page,
 		pageCount,

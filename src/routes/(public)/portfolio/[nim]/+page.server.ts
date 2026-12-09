@@ -1,14 +1,14 @@
 import { error } from '@sveltejs/kit';
 import { and, eq } from 'drizzle-orm';
 import type { PageServerLoad } from './$types';
-import { db } from '$lib/server/db';
+import { db } from '#lib/server/db';
 import {
 	achievements,
 	bookmarks,
 	categories,
 	experiences,
 	students
-} from '$lib/server/db/schema';
+} from '#lib/server/db/schema';
 import { fail, redirect, type Actions } from '@sveltejs/kit';
 
 export const load: PageServerLoad = async ({ params, locals }) => {

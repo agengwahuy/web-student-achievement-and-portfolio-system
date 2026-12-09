@@ -1,5 +1,5 @@
 <script lang="ts">
-	import PublicHeader from '$lib/components/layout/PublicHeader.svelte';
+	import PublicHeader from '#lib/components/layout/PublicHeader.svelte';
 	import type { LayoutProps } from './$types';
 
 	let { children, data }: LayoutProps = $props();

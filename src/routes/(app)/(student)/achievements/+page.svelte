@@ -1,7 +1,7 @@
 <script lang="ts">
-	import Pagination from '$lib/components/ui/Pagination.svelte';
-	import StatusBadge from '$lib/components/ui/StatusBadge.svelte';
-	import { useT } from '$lib/i18n/context';
+	import Pagination from '#lib/components/ui/Pagination.svelte';
+	import StatusBadge from '#lib/components/ui/StatusBadge.svelte';
+	import { useT } from '#lib/i18n/context';
 	import type { PageData } from './$types';
 	let { data }: { data: PageData } = $props();
 	const t = useT();

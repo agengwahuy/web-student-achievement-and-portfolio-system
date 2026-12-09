@@ -1,9 +1,9 @@
 import { error, fail, redirect } from '@sveltejs/kit';
 import type { Actions, PageServerLoad } from './$types';
-import { db } from '$lib/server/db';
-import { documents, experiences, students, users } from '$lib/server/db/schema';
-import { experienceSchema, profileSchema } from '$lib/validators';
-import { deleteLocalFile, saveDocument, savePhoto } from '$lib/server/files';
+import { db } from '#lib/server/db';
+import { documents, experiences, students, users } from '#lib/server/db/schema';
+import { experienceSchema, profileSchema } from '#lib/validators';
+import { deleteLocalFile, saveDocument, savePhoto } from '#lib/server/files';
 import { desc, eq } from 'drizzle-orm';
 
 export const load: PageServerLoad = async ({ locals }) => {

@@ -1,6 +1,6 @@
 <script lang="ts">
-	import type { Status } from '$lib/constants';
-	import { useT } from '$lib/i18n/context';
+	import type { Status } from '#lib/constants';
+	import { useT } from '#lib/i18n/context';
 
 	let { status }: { status: Status } = $props();
 	const t = useT();

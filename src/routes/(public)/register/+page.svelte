@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
-	import { useT } from '$lib/i18n/context';
+	import { useT } from '#lib/i18n/context';
 	import type { ActionData } from './$types';
 	let { form }: { form: ActionData } = $props();
 	const t = useT();

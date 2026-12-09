@@ -1,8 +1,8 @@
 import { and, desc, eq } from 'drizzle-orm';
 import { fail, redirect } from '@sveltejs/kit';
 import type { Actions, PageServerLoad } from './$types';
-import { db } from '$lib/server/db';
-import { notifications } from '$lib/server/db/schema';
+import { db } from '#lib/server/db';
+import { notifications } from '#lib/server/db/schema';
 
 export const load: PageServerLoad = ({ locals, url }) => {
 	if (!locals.user) throw redirect(303, '/login');

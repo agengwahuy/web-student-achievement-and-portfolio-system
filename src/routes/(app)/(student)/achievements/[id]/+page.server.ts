@@ -1,16 +1,16 @@
 import { error, fail, redirect } from '@sveltejs/kit';
 import { and, count, eq, or } from 'drizzle-orm';
 import type { Actions, PageServerLoad } from './$types';
-import { db } from '$lib/server/db';
-import { achievements, documents } from '$lib/server/db/schema';
+import { db } from '#lib/server/db';
+import { achievements, documents } from '#lib/server/db/schema';
 import {
 	deleteLocalFile,
 	inspectDocument,
 	storeDocument
-} from '$lib/server/files';
-import { DOCUMENT_KINDS } from '$lib/constants';
-import { updateAchievementStory } from '$lib/server/queries/submission';
-import { getOwnedAchievement, requireStudent } from '$lib/server/guards';
+} from '#lib/server/files';
+import { DOCUMENT_KINDS } from '#lib/constants';
+import { updateAchievementStory } from '#lib/server/queries/submission';
+import { getOwnedAchievement, requireStudent } from '#lib/server/guards';
 
 export const load: PageServerLoad = async ({ params, locals }) => {
 	const id = Number(params.id);

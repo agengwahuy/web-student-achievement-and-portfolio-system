@@ -1,8 +1,8 @@
 import { error, fail, redirect } from '@sveltejs/kit';
 import { and, eq, or } from 'drizzle-orm';
 import type { Actions, PageServerLoad } from './$types';
-import { LABELS, REJECTION_REASONS } from '$lib/constants';
-import { db } from '$lib/server/db';
+import { LABELS, REJECTION_REASONS } from '#lib/constants';
+import { db } from '#lib/server/db';
 import {
 	achievements,
 	activityLogs,
@@ -10,9 +10,9 @@ import {
 	documents,
 	notifications,
 	students
-} from '$lib/server/db/schema';
-import { requireStaff, requireVerifier } from '$lib/server/guards';
-import { parseFlags } from '$lib/server/screening';
+} from '#lib/server/db/schema';
+import { requireStaff, requireVerifier } from '#lib/server/guards';
+import { parseFlags } from '#lib/server/screening';
 
 function getCredentialHost(value: string | null) {
 	if (!value) return null;

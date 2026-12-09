@@ -1,8 +1,8 @@
 <script lang="ts">
 	import { page } from '$app/state';
-	import AccountMenu from '$lib/components/layout/AccountMenu.svelte';
-	import LanguageSwitcher from '$lib/components/ui/LanguageSwitcher.svelte';
-	import { useT } from '$lib/i18n/context';
+	import AccountMenu from '#lib/components/layout/AccountMenu.svelte';
+	import LanguageSwitcher from '#lib/components/ui/LanguageSwitcher.svelte';
+	import { useT } from '#lib/i18n/context';
 	type SessionUser = { email: string; role: string; name: string } | null;
 
 	let { user }: { user: SessionUser } = $props();

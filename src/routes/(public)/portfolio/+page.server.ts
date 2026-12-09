@@ -1,7 +1,7 @@
 import { and, asc, count, eq, or, sql } from 'drizzle-orm';
 import type { PageServerLoad } from './$types';
-import { db } from '$lib/server/db';
-import { achievements, students } from '$lib/server/db/schema';
+import { db } from '#lib/server/db';
+import { achievements, students } from '#lib/server/db/schema';
 
 const PAGE_SIZE = 12;
 

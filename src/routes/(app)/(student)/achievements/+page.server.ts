@@ -11,8 +11,8 @@ import {
 	type AnyColumn
 } from 'drizzle-orm';
 import type { PageServerLoad } from './$types';
-import { db } from '$lib/server/db';
-import { achievements, categories } from '$lib/server/db/schema';
+import { db } from '#lib/server/db';
+import { achievements, categories } from '#lib/server/db/schema';
 
 export const load: PageServerLoad = async ({ locals, url }) => {
 	if (!locals.student)

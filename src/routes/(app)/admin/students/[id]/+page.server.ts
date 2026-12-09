@@ -1,8 +1,8 @@
 import { error, fail, redirect } from '@sveltejs/kit';
 import { eq } from 'drizzle-orm';
 import type { Actions, PageServerLoad } from './$types';
-import { db } from '$lib/server/db';
-import { achievements, students } from '$lib/server/db/schema';
+import { db } from '#lib/server/db';
+import { achievements, students } from '#lib/server/db/schema';
 
 export const load: PageServerLoad = async ({ params }) => {
 	const id = Number(params.id);

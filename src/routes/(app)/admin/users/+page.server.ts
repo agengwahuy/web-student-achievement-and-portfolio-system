@@ -1,12 +1,12 @@
 import { eq } from 'drizzle-orm';
 import { fail } from '@sveltejs/kit';
 import type { Actions, PageServerLoad } from './$types';
-import { db } from '$lib/server/db';
-import { activityLogs, users } from '$lib/server/db/schema';
-import { requireAdmin } from '$lib/server/guards';
-import { issueToken } from '$lib/server/password-reset';
-import { sendMail } from '$lib/server/mailer';
-import { config } from '$lib/server/config';
+import { db } from '#lib/server/db';
+import { activityLogs, users } from '#lib/server/db/schema';
+import { requireAdmin } from '#lib/server/guards';
+import { issueToken } from '#lib/server/password-reset';
+import { sendMail } from '#lib/server/mailer';
+import { config } from '#lib/server/config';
 
 export const load: PageServerLoad = ({ locals }) => {
 	requireAdmin(locals);

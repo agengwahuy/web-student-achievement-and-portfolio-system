@@ -1,6 +1,6 @@
 <script lang="ts">
-	import AchievementForm from '$lib/components/achievements/AchievementForm.svelte';
-	import { useT } from '$lib/i18n/context';
+	import AchievementForm from '#lib/components/achievements/AchievementForm.svelte';
+	import { useT } from '#lib/i18n/context';
 	import type { ActionData, PageData } from './$types';
 
 	let { data, form }: { data: PageData; form: ActionData } = $props();

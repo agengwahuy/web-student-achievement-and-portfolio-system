@@ -1,6 +1,6 @@
 import type { LayoutServerLoad } from './$types';
-import { db } from '$lib/server/db';
-import { notifications } from '$lib/server/db/schema';
+import { db } from '#lib/server/db';
+import { notifications } from '#lib/server/db/schema';
 import { and, eq, isNull } from 'drizzle-orm';
 
 export const load: LayoutServerLoad = ({ locals }) => {

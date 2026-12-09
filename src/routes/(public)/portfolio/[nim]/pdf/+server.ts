@@ -2,15 +2,15 @@ import PDFDocument from 'pdfkit';
 import QRCode from 'qrcode';
 import { error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { db } from '$lib/server/db';
+import { db } from '#lib/server/db';
 import {
 	achievements,
 	categories,
 	experiences,
 	students
-} from '$lib/server/db/schema';
+} from '#lib/server/db/schema';
 import { and, eq } from 'drizzle-orm';
-import { config } from '$lib/server/config';
+import { config } from '#lib/server/config';
 
 function renderPdf(build: (doc: PDFKit.PDFDocument) => void): Promise<Buffer> {
 	return new Promise((resolve, reject) => {

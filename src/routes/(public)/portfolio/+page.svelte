@@ -1,6 +1,6 @@
 <script lang="ts">
-	import Pagination from '$lib/components/ui/Pagination.svelte';
-	import { useT } from '$lib/i18n/context';
+	import Pagination from '#lib/components/ui/Pagination.svelte';
+	import { useT } from '#lib/i18n/context';
 	import type { PageData } from './$types';
 
 	let { data }: { data: PageData } = $props();

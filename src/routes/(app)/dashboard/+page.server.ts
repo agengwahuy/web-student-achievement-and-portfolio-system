@@ -1,6 +1,6 @@
 import { desc, eq } from 'drizzle-orm';
-import { db } from '$lib/server/db';
-import { achievements, users } from '$lib/server/db/schema';
+import { db } from '#lib/server/db';
+import { achievements, users } from '#lib/server/db/schema';
 import type { PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async ({ locals }) => {

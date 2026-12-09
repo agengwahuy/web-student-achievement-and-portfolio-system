@@ -1,10 +1,10 @@
 import { fail, redirect } from '@sveltejs/kit';
 import { eq } from 'drizzle-orm';
 import type { Actions } from './$types';
-import { registerSchema } from '$lib/validators';
-import { db, sqlite } from '$lib/server/db';
-import { students, users } from '$lib/server/db/schema';
-import { createSession, hashPassword } from '$lib/server/auth';
+import { registerSchema } from '#lib/validators';
+import { db, sqlite } from '#lib/server/db';
+import { students, users } from '#lib/server/db/schema';
+import { createSession, hashPassword } from '#lib/server/auth';
 
 export const actions: Actions = {
 	default: async ({ request, cookies }) => {

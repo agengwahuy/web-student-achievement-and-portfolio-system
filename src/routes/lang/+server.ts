@@ -1,6 +1,6 @@
 import { redirect } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { isLang, safePath } from '$lib/i18n';
+import { isLang, safePath } from '#lib/i18n';
 
 export const POST: RequestHandler = async ({ request, cookies, url }) => {
 	const form = await request.formData();
