@@ -1,4 +1,4 @@
-export const ROLES = ['student', 'admin'] as const;
+export const ROLES = ['student', 'verifier', 'admin'] as const;
 export const LEVELS = [
 	'campus',
 	'city',
@@ -12,9 +12,46 @@ export const DOCUMENT_KINDS = [
 	'award',
 	'statement_letter',
 	'event_photo',
+	'participation_certificate',
 	'other'
 ] as const;
-export const EXPERIENCE_TYPES = ['organization', 'training', 'other'] as const;
+export const EXPERIENCE_TYPES = [
+	'organization',
+	'training',
+	'seminar',
+	'other'
+] as const;
+export const NOTIFICATION_TYPES = [
+	'achievement_verified',
+	'achievement_rejected'
+] as const;
+export const ACTIVITY_ACTIONS = [
+	'achievement_submitted',
+	'achievement_updated',
+	'achievement_story_updated',
+	'achievement_deleted',
+	'achievement_verified',
+	'achievement_rejected',
+	'document_added',
+	'document_deleted',
+	'experience_created',
+	'experience_updated',
+	'experience_deleted',
+	'student_updated',
+	'student_deleted',
+	'user_created',
+	'user_role_changed',
+	'user_deactivated',
+	'user_activated',
+	'password_reset'
+] as const;
+export const ENTITY_TYPES = [
+	'achievement',
+	'document',
+	'experience',
+	'student',
+	'user'
+] as const;
 export const FLAGS = [
 	'untrusted_domain',
 	'high_level_untrusted',
@@ -33,6 +70,9 @@ export type Level = (typeof LEVELS)[number];
 export type Status = (typeof STATUSES)[number];
 export type DocumentKind = (typeof DOCUMENT_KINDS)[number];
 export type ExperienceType = (typeof EXPERIENCE_TYPES)[number];
+export type NotificationType = (typeof NOTIFICATION_TYPES)[number];
+export type ActivityAction = (typeof ACTIVITY_ACTIONS)[number];
+export type EntityType = (typeof ENTITY_TYPES)[number];
 export type Flag = (typeof FLAGS)[number];
 export type RejectionReason = (typeof REJECTION_REASONS)[number];
 

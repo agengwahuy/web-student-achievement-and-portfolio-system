@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
 	import FormField from '$lib/components/ui/FormField.svelte';
+	import { useT } from '$lib/i18n/context';
 
 	type Field =
 		| 'namaKegiatan'
@@ -45,6 +46,7 @@
 		certificateRequired?: boolean;
 		includeDescription?: boolean;
 	} = $props();
+	const t = useT();
 
 	function fieldValue(field: Field, fallback: string) {
 		const value = values?.[field];
@@ -57,7 +59,7 @@
 </script>
 
 <form method="POST" enctype="multipart/form-data" use:enhance class="mt-6 grid gap-5">
-	<FormField label="Nama kegiatan" error={fieldError('namaKegiatan')}>
+	<FormField label={t('form.activityName')} error={fieldError('namaKegiatan')}>
 		<input
 			name="namaKegiatan"
 			value={fieldValue('namaKegiatan', achievement?.namaKegiatan ?? '')}
@@ -66,20 +68,20 @@
 		/>
 	</FormField>
 	<div class="grid gap-5 sm:grid-cols-2">
-		<FormField label="Tingkat" error={fieldError('tingkat')}>
+		<FormField label={t('form.level')} error={fieldError('tingkat')}>
 			<select
 				name="tingkat"
 				value={fieldValue('tingkat', achievement?.tingkat ?? 'campus')}
 				class="rounded-md border border-zinc-300 px-3 py-2.5"
 			>
-				<option value="campus">Kampus</option>
-				<option value="city">Kota/Kabupaten</option>
-				<option value="province">Provinsi</option>
-				<option value="national">Nasional</option>
-				<option value="international">Internasional</option>
+				<option value="campus">{t('level.campus')}</option>
+				<option value="city">{t('level.city')}</option>
+				<option value="province">{t('level.province')}</option>
+				<option value="national">{t('level.national')}</option>
+				<option value="international">{t('level.international')}</option>
 			</select>
 		</FormField>
-		<FormField label="Kategori" error={fieldError('categoryId')}>
+		<FormField label={t('form.category')} error={fieldError('categoryId')}>
 			<select
 				name="categoryId"
 				value={fieldValue('categoryId', String(achievement?.categoryId ?? categories[0]?.id ?? ''))}
@@ -91,7 +93,7 @@
 				{/each}
 			</select>
 		</FormField>
-		<FormField label="Penyelenggara" error={fieldError('penyelenggara')}>
+		<FormField label={t('form.organizer')} error={fieldError('penyelenggara')}>
 			<input
 				name="penyelenggara"
 				value={fieldValue('penyelenggara', achievement?.penyelenggara ?? '')}
@@ -99,7 +101,7 @@
 				required
 			/>
 		</FormField>
-		<FormField label="Tanggal kegiatan" error={fieldError('tanggalKegiatan')}>
+		<FormField label={t('form.activityDate')} error={fieldError('tanggalKegiatan')}>
 			<input
 				name="tanggalKegiatan"
 				type="date"
@@ -108,7 +110,7 @@
 				required
 			/>
 		</FormField>
-		<FormField label="Peringkat" error={fieldError('peringkat')}>
+		<FormField label={t('form.rank')} error={fieldError('peringkat')}>
 			<input
 				name="peringkat"
 				value={fieldValue('peringkat', achievement?.peringkat ?? '')}
@@ -118,7 +120,7 @@
 			/>
 		</FormField>
 	</div>
-	<FormField label="Tautan kredensial" error={fieldError('credentialUrl')}>
+	<FormField label={t('form.credentialUrl')} error={fieldError('credentialUrl')}>
 		<input
 			name="credentialUrl"
 			type="url"
@@ -129,7 +131,7 @@
 			required
 		/>
 	</FormField>
-	<FormField label="ID kredensial (opsional)" error={fieldError('credentialId')}>
+	<FormField label={t('form.credentialId')} error={fieldError('credentialId')}>
 		<input
 			name="credentialId"
 			value={fieldValue('credentialId', achievement?.credentialId ?? '')}
@@ -137,7 +139,7 @@
 			class="rounded-md border border-zinc-300 px-3 py-2.5"
 		/>
 	</FormField>
-	<FormField label="Sertifikat atau piagam" error={fieldError('certificate')}>
+	<FormField label={t('form.certificate')} error={fieldError('certificate')}>
 		<input
 			name="certificate"
 			type="file"
@@ -146,10 +148,10 @@
 			class="rounded-md border border-zinc-300 p-2"
 		/>
 		{#if achievement && !certificateRequired}
-			<p class="text-xs font-normal text-zinc-600">Kosongkan jika tetap memakai sertifikat lama.</p>
+			<p class="text-xs font-normal text-zinc-600">{t('form.keepOldCertificate')}</p>
 		{/if}
 	</FormField>
-	<FormField label="Pernyataan keaslian" error={fieldError('declaration')}>
+	<FormField label={t('form.authenticity')} error={fieldError('declaration')}>
 		<span class="flex items-start gap-2 font-normal">
 			<input
 				type="checkbox"
@@ -158,11 +160,11 @@
 				required
 				class="mt-1 h-4 w-4"
 			/>
-			Saya menyatakan sertifikat dan tautan ini asli dan milik saya.
+			{t('form.authenticityText')}
 		</span>
 	</FormField>
 	{#if includeDescription}
-		<FormField label="Deskripsi (opsional)" error={fieldError('deskripsi')}>
+		<FormField label={t('form.description')} error={fieldError('deskripsi')}>
 			<textarea
 				name="deskripsi"
 				rows="4"

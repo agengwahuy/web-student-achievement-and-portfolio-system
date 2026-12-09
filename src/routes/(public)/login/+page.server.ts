@@ -42,6 +42,12 @@ export const actions: Actions = {
 				values: { email: parsed.data.email }
 			});
 		}
+		if (!user.isActive) {
+			return fail(403, {
+				error: 'Akun dinonaktifkan, hubungi admin',
+				values: { email: parsed.data.email }
+			});
+		}
 
 		loginLimiter.reset(parsed.data.email);
 		const session = createSession(user.id);

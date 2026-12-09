@@ -1,17 +1,101 @@
-import { fail, redirect } from '@sveltejs/kit';
+import { error, fail, redirect } from '@sveltejs/kit';
 import type { Actions, PageServerLoad } from './$types';
 import { db } from '$lib/server/db';
-import { students, users } from '$lib/server/db/schema';
-import { profileSchema } from '$lib/validators';
-import { deleteLocalFile, savePhoto } from '$lib/server/files';
-import { eq } from 'drizzle-orm';
+import { documents, experiences, students, users } from '$lib/server/db/schema';
+import { experienceSchema, profileSchema } from '$lib/validators';
+import { deleteLocalFile, saveDocument, savePhoto } from '$lib/server/files';
+import { desc, eq } from 'drizzle-orm';
 
 export const load: PageServerLoad = async ({ locals }) => {
 	if (!locals.student) throw redirect(303, '/login');
-	return { student: locals.student };
+	return {
+		student: locals.student,
+		experiences: db
+			.select()
+			.from(experiences)
+			.where(eq(experiences.studentId, locals.student.id))
+			.orderBy(desc(experiences.tanggalMulai), desc(experiences.id))
+			.all()
+	};
 };
 
 export const actions: Actions = {
+	createExperience: async ({ request, locals }) => {
+		if (!locals.student) throw redirect(303, '/login');
+		const form = await request.formData();
+		const parsed = experienceSchema.safeParse(Object.fromEntries(form));
+		if (!parsed.success)
+			return fail(400, { experienceError: 'Periksa isian pengalaman.' });
+		if (
+			parsed.data.tanggalSelesai &&
+			parsed.data.tanggalSelesai < parsed.data.tanggalMulai
+		) {
+			return fail(400, {
+				experienceError: 'Tanggal selesai tidak boleh sebelum tanggal mulai.'
+			});
+		}
+
+		const inserted = db
+			.insert(experiences)
+			.values({
+				studentId: locals.student.id,
+				tipe: parsed.data.tipe,
+				nama: parsed.data.nama,
+				peran: parsed.data.peran ?? null,
+				institusi: parsed.data.institusi || null,
+				tanggalMulai: parsed.data.tanggalMulai,
+				tanggalSelesai: parsed.data.tanggalSelesai || null,
+				deskripsi: null
+			})
+			.returning({ id: experiences.id })
+			.get();
+
+		const certificate = form.get('certificate');
+		if (certificate instanceof File && certificate.size > 0) {
+			const saved = await saveDocument(certificate);
+			if (!saved) {
+				db.delete(experiences).where(eq(experiences.id, inserted.id)).run();
+				return fail(400, {
+					experienceError: 'Sertifikat harus PDF/JPG/PNG/WebP maksimal 5 MB.'
+				});
+			}
+			db.insert(documents)
+				.values({
+					experienceId: inserted.id,
+					achievementId: null,
+					jenis: 'participation_certificate',
+					namaAsli: saved.originalName,
+					pathTersimpan: saved.path,
+					mime: saved.mime,
+					ukuran: saved.size,
+					sha256: saved.sha256,
+					isPublic: false,
+					createdAt: new Date()
+				})
+				.run();
+		}
+		return { experienceSuccess: true };
+	},
+	deleteExperience: async ({ request, locals }) => {
+		if (!locals.student) throw redirect(303, '/login');
+		const id = Number((await request.formData()).get('id'));
+		if (!Number.isInteger(id) || id < 1) throw error(400);
+		const existing = db
+			.select()
+			.from(experiences)
+			.where(eq(experiences.id, id))
+			.get();
+		if (!existing) throw error(404);
+		if (existing.studentId !== locals.student.id) throw error(403);
+		const files = db
+			.select()
+			.from(documents)
+			.where(eq(documents.experienceId, id))
+			.all();
+		db.delete(experiences).where(eq(experiences.id, id)).run();
+		await Promise.all(files.map((file) => deleteLocalFile(file.pathTersimpan)));
+		return { experienceSuccess: true };
+	},
 	update: async ({ request, locals }) => {
 		if (!locals.student) throw redirect(303, '/login');
 		const form = await request.formData();

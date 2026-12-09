@@ -4,6 +4,7 @@ import { and, eq, gt } from 'drizzle-orm';
 import { db } from '$lib/server/db';
 import { sessions, students, users } from '$lib/server/db/schema';
 import { hashSessionToken } from '$lib/server/auth';
+import { detectLang } from '$lib/i18n';
 
 function guardRoute(routeId: string | null, locals: App.Locals) {
 	if (!routeId) return;
@@ -16,9 +17,13 @@ function guardRoute(routeId: string | null, locals: App.Locals) {
 	if (!routeId.startsWith('/(app)')) return;
 	if (!locals.user) throw redirect(303, '/login');
 	if (
-		(routeId === '/(app)/admin' || routeId.startsWith('/(app)/admin/')) &&
+		(routeId.startsWith('/(app)/admin/users') ||
+			routeId.startsWith('/(app)/admin/students')) &&
 		locals.user.role !== 'admin'
 	) {
+		throw error(403, 'Akses ditolak');
+	}
+	if (routeId.startsWith('/(app)/(staff)') && locals.user.role === 'student') {
 		throw error(403, 'Akses ditolak');
 	}
 	if (
@@ -33,6 +38,10 @@ function guardRoute(routeId: string | null, locals: App.Locals) {
 export const handle: Handle = async ({ event, resolve }) => {
 	event.locals.user = null;
 	event.locals.student = null;
+	event.locals.lang = detectLang(
+		event.cookies.get('lang'),
+		event.request.headers.get('accept-language')
+	);
 
 	const token = event.cookies.get('session');
 	if (token) {
@@ -44,6 +53,7 @@ export const handle: Handle = async ({ event, resolve }) => {
 			.where(
 				and(
 					eq(sessions.id, hashSessionToken(token)),
+					eq(users.isActive, true),
 					gt(sessions.expiresAt, new Date())
 				)
 			)
@@ -59,7 +69,9 @@ export const handle: Handle = async ({ event, resolve }) => {
 	}
 
 	guardRoute(event.route.id, event.locals);
-	return resolve(event);
+	return resolve(event, {
+		transformPageChunk: ({ html }) => html.replace('%lang%', event.locals.lang)
+	});
 };
 
 export const handleError: HandleServerError = ({

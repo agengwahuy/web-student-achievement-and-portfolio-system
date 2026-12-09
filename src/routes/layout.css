@@ -1,2 +1,18 @@
-@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Instrument+Sans:wght@400;600&display=swap');
 @import 'tailwindcss';
+
+@media print {
+	header,
+	nav,
+	button,
+	form {
+		display: none !important;
+	}
+	body {
+		background: white !important;
+		color: #18181b !important;
+	}
+	main {
+		max-width: none !important;
+		padding: 0 !important;
+	}
+}

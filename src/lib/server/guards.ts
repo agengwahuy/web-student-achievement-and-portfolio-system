@@ -15,6 +15,18 @@ export function requireAdmin(locals: App.Locals) {
 	return locals.user;
 }
 
+export function requireVerifier(locals: App.Locals) {
+	if (!locals.user) redirect(303, '/login');
+	if (locals.user.role !== 'verifier') error(403, 'Akses ditolak');
+	return locals.user;
+}
+
+export function requireStaff(locals: App.Locals) {
+	if (!locals.user) redirect(303, '/login');
+	if (locals.user.role === 'student') error(403, 'Akses ditolak');
+	return locals.user;
+}
+
 export function getOwnedAchievement(studentId: number, id: number) {
 	const achievement = db
 		.select()

@@ -7,9 +7,9 @@
 <main class="min-h-[100dvh] bg-zinc-50 px-4 py-10">
 	<div class="mx-auto max-w-5xl">
 		<h1 class="text-3xl font-bold text-zinc-950">Pengalaman</h1>
-		<form method="POST" action="?/create" use:enhance class="mt-6 grid gap-4 rounded-lg border border-zinc-200 bg-white p-6 sm:grid-cols-2">
+		<form method="POST" action="?/create" use:enhance enctype="multipart/form-data" class="mt-6 grid gap-4 rounded-lg border border-zinc-200 bg-white p-6 sm:grid-cols-2">
 			<label class="grid gap-2 text-sm font-semibold text-zinc-800">Jenis
-				<select name="tipe" class="rounded-md border border-zinc-300 px-3 py-2.5"><option value="organization">Organisasi</option><option value="training">Pelatihan</option><option value="other">Kegiatan lain</option></select>
+				<select name="tipe" class="rounded-md border border-zinc-300 px-3 py-2.5"><option value="organization">Organisasi</option><option value="training">Pelatihan</option><option value="seminar">Seminar</option><option value="other">Kegiatan lain</option></select>
 			</label>
 			<label class="grid gap-2 text-sm font-semibold text-zinc-800">Nama
 				<input name="nama" class="rounded-md border border-zinc-300 px-3 py-2.5" />
@@ -25,6 +25,9 @@
 			</label>
 			<label class="grid gap-2 text-sm font-semibold text-zinc-800">Tanggal selesai
 				<input name="tanggalSelesai" type="date" class="rounded-md border border-zinc-300 px-3 py-2.5" />
+			</label>
+			<label class="grid gap-2 text-sm font-semibold text-zinc-800">Sertifikat (opsional)
+				<input name="certificate" type="file" accept=".pdf,.jpg,.jpeg,.png,.webp" class="rounded-md border border-zinc-300 px-3 py-2.5" />
 			</label>
 			{#if form?.experienceError}<p class="sm:col-span-2 text-sm font-semibold text-red-700">{form.experienceError}</p>{/if}
 			<button class="w-fit rounded-md bg-emerald-800 px-5 py-3 font-semibold text-white">Tambah pengalaman</button>

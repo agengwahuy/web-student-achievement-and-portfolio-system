@@ -11,6 +11,7 @@ const categories = [
 	['research', 'Penelitian'],
 	['organization', 'Organisasi'],
 	['competition', 'Kompetisi'],
+	['training', 'Pelatihan'],
 	['community_service', 'Pengabdian Masyarakat']
 ] as const;
 
@@ -36,8 +37,12 @@ const seedTransaction = sqlite.transaction(() => {
 			.run(kode, nama);
 	}
 	sqlite
+		.prepare("UPDATE users SET role = 'verifier' WHERE role = 'validator'")
+		.run();
+	sqlite
 		.prepare("UPDATE users SET role = 'student' WHERE role = 'mahasiswa'")
 		.run();
+	sqlite.prepare('UPDATE users SET isActive = 1 WHERE isActive IS NULL').run();
 });
 seedTransaction();
 
@@ -57,5 +62,22 @@ if (!existingAdmin) {
 		.run(adminEmail, passwordHash, 'admin', Date.now());
 }
 
+const verifierEmail = process.env.VERIFIER_EMAIL?.trim().toLowerCase();
+if (verifierEmail) {
+	const existingVerifier = sqlite
+		.prepare('SELECT id FROM users WHERE email = ?')
+		.get(verifierEmail);
+	if (!existingVerifier) {
+		const verifierPassword =
+			process.env.VERIFIER_PASSWORD ?? 'GantiPasswordIni123';
+		const passwordHash = await hash(verifierPassword);
+		sqlite
+			.prepare(
+				'INSERT INTO users (email, passwordHash, role, isActive, createdAt) VALUES (?, ?, ?, ?, ?)'
+			)
+			.run(verifierEmail, passwordHash, 'verifier', 1, Date.now());
+	}
+}
+
 sqlite.close();
-console.log(`Seed selesai: 6 kategori dan akun admin ${adminEmail}`);
+console.log(`Seed selesai: 7 kategori dan akun admin ${adminEmail}`);

@@ -80,6 +80,7 @@
 			{/if}
 		</section>
 		{#if form?.verificationError}<p class="mt-5 text-sm font-semibold text-red-700">{form.verificationError}</p>{/if}
+		{#if data.canDecide}
 		<div class="mt-8 grid gap-4 border-t border-zinc-200 pt-5 sm:grid-cols-2">
 			<form method="POST" action="?/approve" use:enhance>
 				<button class="w-full rounded-md bg-emerald-800 px-4 py-3 font-semibold text-white">Setujui</button>
@@ -101,5 +102,6 @@
 				<button class="rounded-md border border-red-300 px-4 py-3 font-semibold text-red-700">Tolak</button>
 			</form>
 		</div>
+		{/if}
 	</article>
 </main>

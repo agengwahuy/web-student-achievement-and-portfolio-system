@@ -2,6 +2,7 @@ import { and, asc, desc, eq, or, sql, type AnyColumn } from 'drizzle-orm';
 import type { PageServerLoad } from './$types';
 import { db } from '$lib/server/db';
 import { achievements, students } from '$lib/server/db/schema';
+import { requireStaff } from '$lib/server/guards';
 import { parseFlags } from '$lib/server/screening';
 
 function escapeLike(value: string) {
@@ -21,7 +22,8 @@ function getCredentialHost(value: string | null) {
 	}
 }
 
-export const load: PageServerLoad = ({ url }) => {
+export const load: PageServerLoad = ({ url, locals }) => {
+	requireStaff(locals);
 	const q = url.searchParams.get('q')?.trim() ?? '';
 	const conditions = [eq(achievements.status, 'pending')];
 	if (q) {

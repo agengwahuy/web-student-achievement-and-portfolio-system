@@ -1,6 +1,7 @@
 import {
 	and,
 	asc,
+	count,
 	desc,
 	eq,
 	gte,
@@ -70,25 +71,26 @@ export const load: PageServerLoad = async ({ locals, url }) => {
 			: sort === 'terlama'
 				? asc(achievements.createdAt)
 				: desc(achievements.createdAt);
-	const allRows = db
-		.select()
-		.from(achievements)
-		.where(and(...conditions))
-		.all();
-	const pageCount = Math.max(1, Math.ceil(allRows.length / 10));
+	const total =
+		db
+			.select({ count: count() })
+			.from(achievements)
+			.where(and(...conditions))
+			.get()?.count ?? 0;
+	const pageCount = Math.max(1, Math.ceil(total / 10));
 	const safePage = Math.min(page, pageCount);
 	const rows = db
 		.select()
 		.from(achievements)
 		.where(and(...conditions))
-		.orderBy(order)
+		.orderBy(order, desc(achievements.id))
 		.limit(10)
 		.offset((safePage - 1) * 10)
 		.all();
 	return {
 		achievements: rows,
 		categories: db.select().from(categories).all(),
-		total: allRows.length,
+		total,
 		page: safePage,
 		pageCount,
 		filters: {

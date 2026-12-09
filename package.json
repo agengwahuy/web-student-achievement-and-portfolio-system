@@ -32,6 +32,9 @@
 		"@tailwindcss/typography": "^0.5.20",
 		"@tailwindcss/vite": "^4.3.5",
 		"@types/better-sqlite3": "^9.6.0",
+		"@types/nodemailer": "^8.0.2",
+		"@types/pdfkit": "^0.17.7",
+		"@types/qrcode": "^1.5.6",
 		"drizzle-kit": "^0.31.11",
 		"eslint": "^10.16.0",
 		"eslint-plugin-svelte": "^3.24.1",
@@ -52,6 +55,10 @@
 		"@sveltejs/adapter-node": "^6.0.6",
 		"better-sqlite3": "^13.2.0",
 		"drizzle-orm": "^0.45.4",
+		"exceljs": "^4.4.0",
+		"nodemailer": "^10.6.4",
+		"pdfkit": "^0.21.0",
+		"qrcode": "^1.5.4",
 		"zod": "^4.6.7"
 	}
 }

@@ -5,7 +5,7 @@
 	let { children, data }: LayoutProps = $props();
 </script>
 
-<AppHeader user={data.user} student={data.student} />
+<AppHeader user={data.user} unreadCount={data.unreadCount} />
 <main>
 	{@render children()}
 </main>

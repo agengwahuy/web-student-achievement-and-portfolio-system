@@ -58,7 +58,7 @@ export const experienceSchema = z.object({
 	tipe: z.enum(EXPERIENCE_TYPES),
 	nama: z.string().trim().min(2).max(150),
 	peran: z.string().trim().max(150).optional(),
-	institusi: z.string().trim().min(2).max(150),
+	institusi: z.string().trim().max(150).optional(),
 	tanggalMulai: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
 	tanggalSelesai: z.union([
 		z.literal(''),

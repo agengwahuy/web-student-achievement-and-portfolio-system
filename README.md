@@ -31,30 +31,30 @@ Every achievement must be backed by evidence (a certificate file and a clear cre
 
 ## Access Model
 
-| Capability | Guest | Student | Admin |
-| --- | :---: | :---: | :---: |
-| Browse public portfolios | ✅ | ✅ | ✅ |
-| View a non-public portfolio | ❌ | Own only | ✅ |
-| Edit profile and portfolio content | ❌ | ✅ | ❌ |
-| Submit achievements with evidence | ❌ | ✅ | ❌ |
-| Download certificate documents | ❌ | Own only | ✅ |
-| Verify achievements | ❌ | ❌ | ✅ |
+| Capability                         | Guest | Student  | Admin |
+| ---------------------------------- | :---: | :------: | :---: |
+| Browse public portfolios           |  ✅   |    ✅    |  ✅   |
+| View a non-public portfolio        |  ❌   | Own only |  ✅   |
+| Edit profile and portfolio content |  ❌   |    ✅    |  ❌   |
+| Submit achievements with evidence  |  ❌   |    ✅    |  ❌   |
+| Download certificate documents     |  ❌   | Own only |  ✅   |
+| Verify achievements                |  ❌   |    ❌    |  ✅   |
 
 Public pages never expose email addresses, phone numbers, or certificate documents.
 
 ## Tech Stack
 
-| Technology | Purpose |
-| --- | --- |
-| SvelteKit (Svelte 5) | Full-stack web framework |
-| TypeScript | Type-safe development |
-| Tailwind CSS v4 | Styling and responsive UI |
-| SQLite (`better-sqlite3`) | Database |
-| Drizzle ORM | Schema, queries, and migrations |
-| Zod | Input validation |
-| `@node-rs/argon2` | Password hashing |
-| Node.js 22 LTS + npm | Runtime and package manager |
-| Vitest, ESLint, Prettier | Testing and code quality |
+| Technology                | Purpose                         |
+| ------------------------- | ------------------------------- |
+| SvelteKit (Svelte 5)      | Full-stack web framework        |
+| TypeScript                | Type-safe development           |
+| Tailwind CSS v4           | Styling and responsive UI       |
+| SQLite (`better-sqlite3`) | Database                        |
+| Drizzle ORM               | Schema, queries, and migrations |
+| Zod                       | Input validation                |
+| `@node-rs/argon2`         | Password hashing                |
+| Node.js 22 LTS + npm      | Runtime and package manager     |
+| Vitest, ESLint, Prettier  | Testing and code quality        |
 
 ## Project Structure
 
@@ -170,18 +170,18 @@ Notes for production:
 
 ## Available Scripts
 
-| Script | Description |
-| --- | --- |
-| `npm run dev` | Start the development server |
-| `npm run build` | Create a production build |
-| `npm start` | Run the production build |
-| `npm run check` | Type-check with `svelte-check` |
-| `npm run lint` | Run Prettier and ESLint checks |
-| `npm run test` | Run unit tests (Vitest) |
-| `npm run verify` | Run `check`, `lint`, and `test` together |
+| Script                | Description                                    |
+| --------------------- | ---------------------------------------------- |
+| `npm run dev`         | Start the development server                   |
+| `npm run build`       | Create a production build                      |
+| `npm start`           | Run the production build                       |
+| `npm run check`       | Type-check with `svelte-check`                 |
+| `npm run lint`        | Run Prettier and ESLint checks                 |
+| `npm run test`        | Run unit tests (Vitest)                        |
+| `npm run verify`      | Run `check`, `lint`, and `test` together       |
 | `npm run db:generate` | Generate a migration after changing the schema |
-| `npm run db:migrate` | Apply migrations to the database |
-| `npm run seed` | Seed categories and the admin account |
+| `npm run db:migrate`  | Apply migrations to the database               |
+| `npm run seed`        | Seed categories and the admin account          |
 
 After changing `src/lib/server/db/schema.ts`, run `npm run db:generate` followed by `npm run db:migrate`.
 

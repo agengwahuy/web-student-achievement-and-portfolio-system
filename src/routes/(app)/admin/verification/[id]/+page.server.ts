@@ -5,11 +5,13 @@ import { LABELS, REJECTION_REASONS } from '$lib/constants';
 import { db } from '$lib/server/db';
 import {
 	achievements,
+	activityLogs,
 	categories,
 	documents,
+	notifications,
 	students
 } from '$lib/server/db/schema';
-import { requireAdmin } from '$lib/server/guards';
+import { requireStaff, requireVerifier } from '$lib/server/guards';
 import { parseFlags } from '$lib/server/screening';
 
 function getCredentialHost(value: string | null) {
@@ -22,7 +24,7 @@ function getCredentialHost(value: string | null) {
 }
 
 export const load: PageServerLoad = ({ params, locals }) => {
-	requireAdmin(locals);
+	requireStaff(locals);
 	const id = Number(params.id);
 	const row = db
 		.select({ achievement: achievements, student: students })
@@ -47,13 +49,14 @@ export const load: PageServerLoad = ({ params, locals }) => {
 		documents: files,
 		flags: parseFlags(row.achievement.flags),
 		credentialHost: getCredentialHost(row.achievement.credentialUrl),
-		rejectionReasons: REJECTION_REASONS
+		rejectionReasons: REJECTION_REASONS,
+		canDecide: locals.user?.role === 'verifier'
 	};
 };
 
 export const actions: Actions = {
 	approve: async ({ params, locals }) => {
-		const admin = requireAdmin(locals);
+		const verifier = requireVerifier(locals);
 		const id = Number(params.id);
 		const achievement = db
 			.select()
@@ -80,20 +83,52 @@ export const actions: Actions = {
 					'Pengajuan harus memiliki sertifikat atau piagam dan tautan kredensial.'
 			});
 		}
-		db.update(achievements)
-			.set({
-				status: 'verified',
-				catatanAdmin: null,
-				verifiedBy: admin.id,
-				verifiedAt: new Date(),
-				updatedAt: new Date()
-			})
-			.where(eq(achievements.id, id))
-			.run();
+		const owner = db
+			.select()
+			.from(students)
+			.where(eq(students.id, achievement.studentId))
+			.get();
+		if (!owner) error(404);
+		db.transaction((tx) => {
+			const result = tx
+				.update(achievements)
+				.set({
+					status: 'verified',
+					catatanAdmin: null,
+					reviewNote: null,
+					verifiedBy: verifier.id,
+					reviewedBy: verifier.id,
+					verifiedAt: new Date(),
+					updatedAt: new Date()
+				})
+				.where(and(eq(achievements.id, id), eq(achievements.status, 'pending')))
+				.run();
+			if (result.changes !== 1) throw new Error('ALREADY_DECIDED');
+			tx.insert(notifications)
+				.values({
+					userId: owner.userId,
+					type: 'achievement_verified',
+					achievementId: id,
+					params: JSON.stringify({ title: achievement.namaKegiatan }),
+					createdAt: new Date()
+				})
+				.run();
+			tx.insert(activityLogs)
+				.values({
+					actorId: verifier.id,
+					action: 'achievement_verified',
+					entityType: 'achievement',
+					entityId: String(id),
+					studentId: owner.id,
+					meta: JSON.stringify({ status: { from: 'pending', to: 'verified' } }),
+					createdAt: new Date()
+				})
+				.run();
+		});
 		throw redirect(303, '/admin/verification');
 	},
 	reject: async ({ request, params, locals }) => {
-		const admin = requireAdmin(locals);
+		const verifier = requireVerifier(locals);
 		const id = Number(params.id);
 		const achievement = db
 			.select()
@@ -125,16 +160,51 @@ export const actions: Actions = {
 		const adminNote = note
 			? `${LABELS.rejectionReason[reason]}: ${note}`
 			: LABELS.rejectionReason[reason];
-		db.update(achievements)
-			.set({
-				status: 'rejected',
-				catatanAdmin: adminNote,
-				verifiedBy: admin.id,
-				verifiedAt: new Date(),
-				updatedAt: new Date()
-			})
-			.where(eq(achievements.id, id))
-			.run();
+		const owner = db
+			.select()
+			.from(students)
+			.where(eq(students.id, achievement.studentId))
+			.get();
+		if (!owner) error(404);
+		db.transaction((tx) => {
+			const result = tx
+				.update(achievements)
+				.set({
+					status: 'rejected',
+					catatanAdmin: adminNote,
+					reviewNote: adminNote,
+					verifiedBy: verifier.id,
+					reviewedBy: verifier.id,
+					verifiedAt: new Date(),
+					updatedAt: new Date()
+				})
+				.where(and(eq(achievements.id, id), eq(achievements.status, 'pending')))
+				.run();
+			if (result.changes !== 1) throw new Error('ALREADY_DECIDED');
+			tx.insert(notifications)
+				.values({
+					userId: owner.userId,
+					type: 'achievement_rejected',
+					achievementId: id,
+					params: JSON.stringify({
+						title: achievement.namaKegiatan,
+						note: adminNote
+					}),
+					createdAt: new Date()
+				})
+				.run();
+			tx.insert(activityLogs)
+				.values({
+					actorId: verifier.id,
+					action: 'achievement_rejected',
+					entityType: 'achievement',
+					entityId: String(id),
+					studentId: owner.id,
+					meta: JSON.stringify({ status: { from: 'pending', to: 'rejected' } }),
+					createdAt: new Date()
+				})
+				.run();
+		});
 		throw redirect(303, '/admin/verification');
 	}
 };

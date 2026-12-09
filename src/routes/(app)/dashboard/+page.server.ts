@@ -1,11 +1,11 @@
-import { eq } from 'drizzle-orm';
+import { desc, eq } from 'drizzle-orm';
 import { db } from '$lib/server/db';
 import { achievements, users } from '$lib/server/db/schema';
 import type { PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async ({ locals }) => {
 	if (!locals.user) return {};
-	if (locals.user.role === 'admin') {
+	if (locals.user.role === 'admin' || locals.user.role === 'verifier') {
 		const pending = db
 			.select()
 			.from(achievements)
@@ -29,6 +29,7 @@ export const load: PageServerLoad = async ({ locals }) => {
 		.select()
 		.from(achievements)
 		.where(eq(achievements.studentId, student.id))
+		.orderBy(desc(achievements.createdAt), desc(achievements.id))
 		.all();
 	return {
 		role: 'student',
@@ -37,8 +38,6 @@ export const load: PageServerLoad = async ({ locals }) => {
 			verified: rows.filter((row) => row.status === 'verified').length,
 			rejected: rows.filter((row) => row.status === 'rejected').length
 		},
-		recent: rows
-			.sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime())
-			.slice(0, 5)
+		recent: rows.slice(0, 5)
 	};
 };
