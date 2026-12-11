@@ -118,5 +118,23 @@
 				{/each}
 			</div>
 		</section>
+		<section class="mt-10 rounded-lg border border-red-200 bg-white p-6">
+			<h2 class="text-xl font-bold text-red-800">Hapus akun</h2>
+			<p class="mt-2 text-sm text-zinc-600">
+				Akun, profil, prestasi, pengalaman, dan dokumen Anda akan dihapus permanen.
+			</p>
+			<form
+				method="POST"
+				action="?/deleteAccount"
+				onsubmit={(event) => {
+					if (!confirm('Hapus akun dan seluruh data Anda secara permanen?')) event.preventDefault();
+				}}
+				class="mt-4"
+			>
+				<button class="rounded-md border border-red-300 px-4 py-2 text-sm font-semibold text-red-700">
+					Hapus akun saya
+				</button>
+			</form>
+		</section>
 	</section>
 </main>

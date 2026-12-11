@@ -18,6 +18,7 @@ export const users = sqliteTable(
 			.notNull()
 			.default('student'),
 		isActive: integer('isActive', { mode: 'boolean' }).notNull().default(true),
+		deactivatedAt: integer('deactivatedAt', { mode: 'timestamp_ms' }),
 		createdAt: integer('createdAt', { mode: 'timestamp_ms' }).notNull()
 	},
 	(table) => [index('users_role_idx').on(table.role)]

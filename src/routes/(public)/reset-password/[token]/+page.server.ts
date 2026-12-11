@@ -1,4 +1,4 @@
-import { eq } from 'drizzle-orm';
+import { and, eq, gt, isNull } from 'drizzle-orm';
 import { fail, redirect } from '@sveltejs/kit';
 import type { Actions, PageServerLoad } from './$types';
 import { db } from '#lib/server/db';
@@ -30,15 +30,26 @@ export const actions: Actions = {
 		if (password !== confirm)
 			return fail(400, { resetError: 'Konfirmasi password tidak cocok.' });
 		const passwordHash = await hashPassword(password);
-		db.transaction((tx) => {
-			tx.update(users)
+		const completed = db.transaction((tx) => {
+			const now = Date.now();
+			const claimed = tx
+				.update(passwordResets)
+				.set({ usedAt: now })
+				.where(
+					and(
+						eq(passwordResets.id, reset.id),
+						isNull(passwordResets.usedAt),
+						gt(passwordResets.expiresAt, now)
+					)
+				)
+				.run();
+			if (claimed.changes !== 1) return false;
+			const updated = tx
+				.update(users)
 				.set({ passwordHash })
-				.where(eq(users.id, reset.userId))
+				.where(and(eq(users.id, reset.userId), eq(users.isActive, true)))
 				.run();
-			tx.update(passwordResets)
-				.set({ usedAt: Date.now() })
-				.where(eq(passwordResets.id, reset.id))
-				.run();
+			if (updated.changes !== 1) return false;
 			tx.delete(sessions).where(eq(sessions.userId, reset.userId)).run();
 			tx.insert(activityLogs)
 				.values({
@@ -49,7 +60,12 @@ export const actions: Actions = {
 					createdAt: new Date()
 				})
 				.run();
+			return true;
 		});
+		if (!completed)
+			return fail(400, {
+				resetError: 'Tautan tidak valid atau sudah kedaluwarsa.'
+			});
 		throw redirect(303, '/login');
 	}
 };

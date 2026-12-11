@@ -6,7 +6,7 @@ A web-based platform designed to manage, document, verify, and showcase student 
 
 **Student Achievement and Portfolio System** is a web application that gives students a structured place to record, manage, and present their achievements.
 
-Every achievement must be backed by evidence (a certificate file and a clear credential link). Submissions are screened automatically, reviewed by an admin, and only verified achievements appear in a student's public portfolio. This keeps the portfolio trustworthy and easy to browse.
+Every achievement must be backed by evidence (a certificate file and a clear credential link). Submissions are screened automatically, reviewed by a verifier, and only verified achievements appear in a student's public portfolio. This keeps the portfolio trustworthy and easy to browse.
 
 ## Objectives
 
@@ -22,8 +22,9 @@ Every achievement must be backed by evidence (a certificate file and a clear cre
 - **Student profile:** name, NIM, study program, faculty, photo, headline, and an "About me" section.
 - **Achievement management:** competition level, organizer, date, category, and rank.
 - **Mandatory evidence:** a certificate file (PDF/JPG/PNG/WebP) plus a credential link and an authenticity declaration.
-- **Automatic screening:** invalid input, gibberish text, shortened or non-specific links, and duplicate links or files are rejected before they reach the admin. Lower-confidence cases are flagged for the admin instead of blocked.
-- **Admin verification:** review queue sorted by risk flags, certificate preview, quick rejection reasons.
+- **Automatic screening:** invalid input, gibberish text, shortened or non-specific links, and duplicate links or files are rejected before they reach a verifier. Lower-confidence cases are flagged for review instead of blocked.
+- **Role-based verification:** verifiers decide submissions; admins can view the queue but cannot approve or reject.
+- **Account administration:** admins invite staff, manage staff roles and account status, and review the read-only activity history.
 - **Categories:** academic, non-academic, research, organization, competition, and community service.
 - **Search and filter:** by keyword, category, level, status, and year, with pagination.
 - **Digital portfolio:** profile, verified achievements (with the student's own story), organizations, trainings, and other activities.
@@ -31,14 +32,17 @@ Every achievement must be backed by evidence (a certificate file and a clear cre
 
 ## Access Model
 
-| Capability                         | Guest | Student  | Admin |
-| ---------------------------------- | :---: | :------: | :---: |
-| Browse public portfolios           |  ✅   |    ✅    |  ✅   |
-| View a non-public portfolio        |  ❌   | Own only |  ✅   |
-| Edit profile and portfolio content |  ❌   |    ✅    |  ❌   |
-| Submit achievements with evidence  |  ❌   |    ✅    |  ❌   |
-| Download certificate documents     |  ❌   | Own only |  ✅   |
-| Verify achievements                |  ❌   |    ❌    |  ✅   |
+| Capability                         | Guest | Student  | Verifier |   Admin   |
+| ---------------------------------- | :---: | :------: | :------: | :-------: |
+| Browse public portfolios           |  ✅   |    ✅    |    ✅    |    ✅     |
+| View a non-public portfolio        |  ❌   | Own only |    ❌    |    ✅     |
+| Edit profile and portfolio content |  ❌   |    ✅    |    ❌    |    ❌     |
+| Submit achievements with evidence  |  ❌   |    ✅    |    ❌    |    ❌     |
+| Download certificate documents     |  ❌   | Own only |    ✅    |    ✅     |
+| Review pending achievements        |  ❌   |    ❌    |    ✅    | View only |
+| Decide achievement verification    |  ❌   |    ❌    |    ✅    |    ❌     |
+| Manage accounts and roles          |  ❌   |    ❌    |    ❌    |    ✅     |
+| Delete own account                 |  ❌   |    ✅    |    ❌    |    ❌     |
 
 Public pages never expose email addresses, phone numbers, or certificate documents.
 
@@ -72,7 +76,7 @@ web-student-achievement-and-portfolio-system/
 │       ├── (app)/               # signed-in users
 │       │   ├── dashboard/
 │       │   ├── (student)/       # profile, achievements, experiences
-│       │   └── admin/           # verification, students
+│       │   └── admin/           # verification, students, users, activity
 │       ├── files/               # authorized file download endpoints
 │       └── logout/
 ├── scripts/seed.ts              # categories and admin account
@@ -119,10 +123,18 @@ npm install
 ORIGIN=http://localhost:3000
 BODY_SIZE_LIMIT=10M
 ADMIN_EMAIL=admin@kampus.ac.id
-ADMIN_PASSWORD=ChangeThisPassword123
+ADMIN_PASSWORD=
+MAIL_TRANSPORT=console
+SMTP_HOST=
+SMTP_PORT=587
+SMTP_USER=
+SMTP_PASS=
+MAIL_FROM=no-reply@localhost
 ```
 
+Set `ADMIN_PASSWORD` to a unique password with at least 8 characters before the first seed run.
 `DATABASE_URL` (default `local.db`) and `UPLOAD_DIR` (default `./uploads`) are optional.
+Set `MAIL_TRANSPORT=smtp` and provide the SMTP variables to deliver reset-password emails. The default `console` transport prints email content to the server log.
 
 5. Create the database and seed initial data:
 
@@ -166,7 +178,7 @@ Notes for production:
 - Set `ORIGIN` to the exact URL users open in the browser, otherwise form submissions are rejected.
 - Keep `BODY_SIZE_LIMIT` at `10M` or higher, otherwise file uploads fail.
 - `local.db` and the `uploads/` folder hold all data. Back them up and keep them outside version control.
-- Change the default admin password before deploying.
+- Use a unique admin password and keep it out of source control.
 
 ## Available Scripts
 

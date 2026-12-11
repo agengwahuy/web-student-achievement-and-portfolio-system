@@ -103,5 +103,19 @@
 			</form>
 		</div>
 		{/if}
+		{#if data.canDelete}
+			<form
+				method="POST"
+				action="?/delete"
+				onsubmit={(event) => {
+					if (!confirm('Hapus prestasi ini untuk moderasi?')) event.preventDefault();
+				}}
+				class="mt-8 border-t border-zinc-200 pt-5"
+			>
+				<button class="rounded-md border border-red-300 px-4 py-3 font-semibold text-red-700">
+					Hapus prestasi
+				</button>
+			</form>
+		{/if}
 	</article>
 </main>

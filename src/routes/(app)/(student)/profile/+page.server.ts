@@ -5,6 +5,8 @@ import { documents, experiences, students, users } from '#lib/server/db/schema';
 import { experienceSchema, profileSchema } from '#lib/validators';
 import { deleteLocalFile, saveDocument, savePhoto } from '#lib/server/files';
 import { desc, eq } from 'drizzle-orm';
+import { requireStudent } from '#lib/server/guards';
+import { deleteStudentAccount } from '#lib/server/queries/student';
 
 export const load: PageServerLoad = async ({ locals }) => {
 	if (!locals.student) throw redirect(303, '/login');
@@ -182,5 +184,15 @@ export const actions: Actions = {
 		await deleteLocalFile(oldPath);
 		locals.student = { ...locals.student, fotoPath: saved.path };
 		return { photoSuccess: true };
+	},
+	deleteAccount: async ({ locals, cookies }) => {
+		const student = requireStudent(locals);
+		const user = locals.user;
+		if (!user) throw redirect(303, '/login');
+		const deleted = deleteStudentAccount(student.id, user.id);
+		if (!deleted) throw error(404);
+		cookies.delete('session', { path: '/' });
+		await Promise.all(deleted.filePaths.map(deleteLocalFile));
+		throw redirect(303, '/');
 	}
 };

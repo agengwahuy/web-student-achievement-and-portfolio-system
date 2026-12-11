@@ -8,7 +8,8 @@ import { sendMail } from '#lib/server/mailer';
 import { config } from '#lib/server/config';
 import { createRateLimiter } from '#lib/server/rate-limit';
 
-const limiter = createRateLimiter({ max: 3, windowMs: 60 * 60 * 1000 });
+const emailLimiter = createRateLimiter({ max: 3, windowMs: 60 * 60 * 1000 });
+const ipLimiter = createRateLimiter({ max: 10, windowMs: 60 * 60 * 1000 });
 
 export const actions: Actions = {
 	default: async ({ request, getClientAddress }) => {
@@ -16,7 +17,9 @@ export const actions: Actions = {
 		const email = String(form.get('email') ?? '')
 			.trim()
 			.toLowerCase();
-		if (!limiter.hit(`${email}:${getClientAddress()}`)) {
+		const emailAllowed = emailLimiter.hit(email);
+		const ipAllowed = ipLimiter.hit(getClientAddress());
+		if (!emailAllowed || !ipAllowed) {
 			return fail(429, {
 				resetMessage: 'Terlalu banyak permintaan. Coba lagi nanti.'
 			});
@@ -24,11 +27,15 @@ export const actions: Actions = {
 		const user = db.select().from(users).where(eq(users.email, email)).get();
 		if (user?.isActive) {
 			const token = issueToken(user.id, 'reset');
-			void sendMail({
-				to: user.email,
-				subject: 'Reset password',
-				text: `Gunakan tautan berikut untuk reset password:\n${config.origin}/reset-password/${token}\nJika Anda tidak meminta, abaikan email ini.`
-			}).catch((error) => console.error('Gagal mengirim email reset', error));
+			try {
+				await sendMail({
+					to: user.email,
+					subject: 'Reset password',
+					text: `Gunakan tautan berikut untuk reset password:\n${config.origin}/reset-password/${token}\nJika Anda tidak meminta, abaikan email ini.`
+				});
+			} catch (cause) {
+				console.error('Gagal mengirim email reset', cause);
+			}
 		}
 		return {
 			resetMessage: 'Jika email terdaftar, tautan reset telah dikirim.'

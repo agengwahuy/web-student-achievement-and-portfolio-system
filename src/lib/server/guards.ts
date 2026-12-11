@@ -5,7 +5,8 @@ import { achievements } from './db/schema';
 
 export function requireStudent(locals: App.Locals) {
 	if (!locals.user) redirect(303, '/login');
-	if (!locals.student) error(403, 'Akses ditolak');
+	if (locals.user.role !== 'student' || !locals.student)
+		error(403, 'Akses ditolak');
 	return locals.student;
 }
 

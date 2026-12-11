@@ -65,6 +65,7 @@
 					{#if user.role === 'admin'}
 						<a href="/admin/students" class={`${desktopLinkClass} text-zinc-700`}>{t('nav.students')}</a>
 						<a href="/admin/users" class={`${desktopLinkClass} text-zinc-700`}>{t('nav.users')}</a>
+						<a href="/admin/activity" class={`${desktopLinkClass} text-zinc-700`}>Aktivitas</a>
 					{/if}
 				{:else}
 					<a
@@ -111,6 +112,7 @@
 						{#if user.role === 'admin'}
 							<a href="/admin/students" class={menuLinkClass}>{t('nav.students')}</a>
 							<a href="/admin/users" class={menuLinkClass}>{t('nav.users')}</a>
+							<a href="/admin/activity" class={menuLinkClass}>Aktivitas</a>
 						{/if}
 					{:else}
 						<a href="/bookmarks" class={menuLinkClass}>{t('nav.bookmarks')}</a>

@@ -11,8 +11,13 @@ import {
 	notifications,
 	students
 } from '#lib/server/db/schema';
-import { requireStaff, requireVerifier } from '#lib/server/guards';
+import {
+	requireAdmin,
+	requireStaff,
+	requireVerifier
+} from '#lib/server/guards';
 import { parseFlags } from '#lib/server/screening';
+import { deleteLocalFile } from '#lib/server/files';
 
 function getCredentialHost(value: string | null) {
 	if (!value) return null;
@@ -50,11 +55,51 @@ export const load: PageServerLoad = ({ params, locals }) => {
 		flags: parseFlags(row.achievement.flags),
 		credentialHost: getCredentialHost(row.achievement.credentialUrl),
 		rejectionReasons: REJECTION_REASONS,
-		canDecide: locals.user?.role === 'verifier'
+		canDecide: locals.user?.role === 'verifier',
+		canDelete: locals.user?.role === 'admin'
 	};
 };
 
 export const actions: Actions = {
+	delete: async ({ params, locals }) => {
+		const admin = requireAdmin(locals);
+		const id = Number(params.id);
+		if (!Number.isSafeInteger(id) || id < 1) error(404);
+		const achievement = db
+			.select()
+			.from(achievements)
+			.where(eq(achievements.id, id))
+			.get();
+		if (!achievement) error(404);
+		const files = db
+			.select()
+			.from(documents)
+			.where(eq(documents.achievementId, id))
+			.all();
+		const deleted = db.transaction((tx) => {
+			const result = tx
+				.delete(achievements)
+				.where(eq(achievements.id, id))
+				.run();
+			if (result.changes !== 1) return false;
+			tx.insert(activityLogs)
+				.values({
+					actorId: admin.id,
+					action: 'achievement_deleted',
+					entityType: 'achievement',
+					entityId: String(id),
+					studentId: achievement.studentId,
+					meta: JSON.stringify({ reason: 'admin_moderation' }),
+					createdAt: new Date()
+				})
+				.run();
+			return true;
+		});
+		if (!deleted)
+			return fail(404, { verificationError: 'Prestasi tidak ditemukan.' });
+		await Promise.all(files.map((file) => deleteLocalFile(file.pathTersimpan)));
+		throw redirect(303, '/admin/verification');
+	},
 	approve: async ({ params, locals }) => {
 		const verifier = requireVerifier(locals);
 		const id = Number(params.id);
@@ -89,7 +134,8 @@ export const actions: Actions = {
 			.where(eq(students.id, achievement.studentId))
 			.get();
 		if (!owner) error(404);
-		db.transaction((tx) => {
+		if (owner.userId === verifier.id) error(403, 'Akses ditolak');
+		const decided = db.transaction((tx) => {
 			const result = tx
 				.update(achievements)
 				.set({
@@ -103,7 +149,7 @@ export const actions: Actions = {
 				})
 				.where(and(eq(achievements.id, id), eq(achievements.status, 'pending')))
 				.run();
-			if (result.changes !== 1) throw new Error('ALREADY_DECIDED');
+			if (result.changes !== 1) return false;
 			tx.insert(notifications)
 				.values({
 					userId: owner.userId,
@@ -124,7 +170,10 @@ export const actions: Actions = {
 					createdAt: new Date()
 				})
 				.run();
+			return true;
 		});
+		if (!decided)
+			return fail(400, { verificationError: 'Pengajuan ini sudah ditinjau.' });
 		throw redirect(303, '/admin/verification');
 	},
 	reject: async ({ request, params, locals }) => {
@@ -166,7 +215,8 @@ export const actions: Actions = {
 			.where(eq(students.id, achievement.studentId))
 			.get();
 		if (!owner) error(404);
-		db.transaction((tx) => {
+		if (owner.userId === verifier.id) error(403, 'Akses ditolak');
+		const decided = db.transaction((tx) => {
 			const result = tx
 				.update(achievements)
 				.set({
@@ -180,7 +230,7 @@ export const actions: Actions = {
 				})
 				.where(and(eq(achievements.id, id), eq(achievements.status, 'pending')))
 				.run();
-			if (result.changes !== 1) throw new Error('ALREADY_DECIDED');
+			if (result.changes !== 1) return false;
 			tx.insert(notifications)
 				.values({
 					userId: owner.userId,
@@ -204,7 +254,10 @@ export const actions: Actions = {
 					createdAt: new Date()
 				})
 				.run();
+			return true;
 		});
+		if (!decided)
+			return fail(400, { verificationError: 'Pengajuan ini sudah ditinjau.' });
 		throw redirect(303, '/admin/verification');
 	}
 };

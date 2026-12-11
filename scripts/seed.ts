@@ -5,6 +5,37 @@ const databaseUrl = process.env.DATABASE_URL ?? 'local.db';
 const sqlite = new Database(databaseUrl);
 sqlite.pragma('foreign_keys = ON');
 
+const adminEmail = (process.env.ADMIN_EMAIL ?? 'admin@kampus.ac.id')
+	.trim()
+	.toLowerCase();
+const adminPassword = process.env.ADMIN_PASSWORD;
+const existingAdmin = sqlite
+	.prepare('SELECT id FROM users WHERE email = ?')
+	.get(adminEmail);
+
+const verifierEmail = process.env.VERIFIER_EMAIL?.trim().toLowerCase();
+const existingVerifier = verifierEmail
+	? sqlite.prepare('SELECT id FROM users WHERE email = ?').get(verifierEmail)
+	: null;
+const verifierPassword = process.env.VERIFIER_PASSWORD;
+
+if (!existingAdmin && (!adminPassword || adminPassword.length < 8)) {
+	sqlite.close();
+	throw new Error(
+		'ADMIN_PASSWORD wajib diisi minimal 8 karakter untuk membuat admin.'
+	);
+}
+if (
+	verifierEmail &&
+	!existingVerifier &&
+	(!verifierPassword || verifierPassword.length < 8)
+) {
+	sqlite.close();
+	throw new Error(
+		'VERIFIER_PASSWORD wajib diisi minimal 8 karakter jika membuat verifikator lewat seed.'
+	);
+}
+
 const categories = [
 	['academic', 'Akademik'],
 	['non_academic', 'Non Akademik'],
@@ -46,14 +77,7 @@ const seedTransaction = sqlite.transaction(() => {
 });
 seedTransaction();
 
-const adminEmail = (process.env.ADMIN_EMAIL ?? 'admin@kampus.ac.id')
-	.trim()
-	.toLowerCase();
-const adminPassword = process.env.ADMIN_PASSWORD ?? 'GantiPasswordIni123';
-const existingAdmin = sqlite
-	.prepare('SELECT id FROM users WHERE email = ?')
-	.get(adminEmail);
-if (!existingAdmin) {
+if (!existingAdmin && adminPassword) {
 	const passwordHash = await hash(adminPassword);
 	sqlite
 		.prepare(
@@ -62,14 +86,8 @@ if (!existingAdmin) {
 		.run(adminEmail, passwordHash, 'admin', Date.now());
 }
 
-const verifierEmail = process.env.VERIFIER_EMAIL?.trim().toLowerCase();
 if (verifierEmail) {
-	const existingVerifier = sqlite
-		.prepare('SELECT id FROM users WHERE email = ?')
-		.get(verifierEmail);
-	if (!existingVerifier) {
-		const verifierPassword =
-			process.env.VERIFIER_PASSWORD ?? 'GantiPasswordIni123';
+	if (!existingVerifier && verifierPassword) {
 		const passwordHash = await hash(verifierPassword);
 		sqlite
 			.prepare(

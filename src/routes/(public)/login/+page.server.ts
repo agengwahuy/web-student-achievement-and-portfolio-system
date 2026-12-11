@@ -33,9 +33,10 @@ export const actions: Actions = {
 			.from(users)
 			.where(eq(users.email, parsed.data.email))
 			.get();
-		const valid = user
-			? await verifyPassword(user.passwordHash, parsed.data.password)
-			: false;
+		const valid =
+			user && user.passwordHash !== 'INVITE_ONLY'
+				? await verifyPassword(user.passwordHash, parsed.data.password)
+				: false;
 		if (!valid || !user) {
 			return fail(400, {
 				error: 'Email atau password salah',

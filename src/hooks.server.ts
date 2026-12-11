@@ -5,6 +5,9 @@ import { db } from '#lib/server/db';
 import { sessions, students, users } from '#lib/server/db/schema';
 import { hashSessionToken } from '#lib/server/auth';
 import { detectLang } from '#lib/i18n';
+import { startAccountCleanup } from '#lib/server/account-cleanup';
+
+startAccountCleanup();
 
 function guardRoute(routeId: string | null, locals: App.Locals) {
 	if (!routeId) return;
@@ -18,7 +21,8 @@ function guardRoute(routeId: string | null, locals: App.Locals) {
 	if (!locals.user) throw redirect(303, '/login');
 	if (
 		(routeId.startsWith('/(app)/admin/users') ||
-			routeId.startsWith('/(app)/admin/students')) &&
+			routeId.startsWith('/(app)/admin/students') ||
+			routeId.startsWith('/(app)/admin/activity')) &&
 		locals.user.role !== 'admin'
 	) {
 		throw error(403, 'Akses ditolak');
@@ -29,7 +33,7 @@ function guardRoute(routeId: string | null, locals: App.Locals) {
 	if (
 		(routeId === '/(app)/(student)' ||
 			routeId.startsWith('/(app)/(student)/')) &&
-		!locals.student
+		(locals.user.role !== 'student' || !locals.student)
 	) {
 		throw error(403, 'Akses ditolak');
 	}
