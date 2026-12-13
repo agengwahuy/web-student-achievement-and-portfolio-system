@@ -13,8 +13,18 @@
 		return currentPath === path || currentPath.startsWith(`${path}/`);
 	}
 
+	function isExploreRankingActive() {
+		return isActive('/portfolio') || isActive('/ranking');
+	}
+
+	function isMainPage() {
+		return currentPath === '/';
+	}
+
 	const linkClass =
 		'whitespace-nowrap border-b-2 border-transparent py-2 transition-colors hover:border-brand-600 hover:text-brand-700 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-500';
+	const segmentLinkClass =
+		'whitespace-nowrap rounded-full px-3 py-1.5 text-sm font-semibold transition-colors hover:text-brand-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500';
 	const menuLinkClass =
 		'rounded-md px-3 py-2 text-zinc-800 transition-colors hover:bg-zinc-100 focus-visible:outline-2 focus-visible:outline-emerald-800';
 </script>
@@ -44,26 +54,44 @@
 					>
 						{t('nav.dashboard')}
 					</a>
-					<a
-						href="/portfolio"
-						aria-current={isActive('/portfolio') ? 'page' : undefined}
-						class={linkClass}
-						class:border-brand-600={isActive('/portfolio')}
-						class:text-brand-700={isActive('/portfolio')}
-						class:text-ink={!isActive('/portfolio')}
-					>
-						{t('nav.explore')}
-					</a>
-					<a
-						href="/ranking"
-						aria-current={isActive('/ranking') ? 'page' : undefined}
-						class={linkClass}
-						class:border-brand-600={isActive('/ranking')}
-						class:text-brand-700={isActive('/ranking')}
-						class:text-ink={!isActive('/ranking')}
-					>
-						{t('nav.ranking')}
-					</a>
+					{#if isMainPage()}
+						<a
+							href="/portfolio"
+							aria-current={isActive('/portfolio') ? 'page' : undefined}
+							class={`${linkClass} text-ink`}
+						>
+							{t('nav.explore')}
+						</a>
+					{:else}
+						<div
+							class="flex items-center rounded-full"
+							class:bg-zinc-100={isExploreRankingActive()}
+							class:p-1={isExploreRankingActive()}
+						>
+							<a
+								href="/portfolio"
+								aria-current={isActive('/portfolio') ? 'page' : undefined}
+								class={segmentLinkClass}
+								class:bg-white={isActive('/portfolio')}
+								class:text-ink={isActive('/portfolio')}
+								class:text-muted={!isActive('/portfolio')}
+								class:shadow-sm={isActive('/portfolio')}
+							>
+								{t('nav.explore')}
+							</a>
+							<a
+								href="/ranking"
+								aria-current={isActive('/ranking') ? 'page' : undefined}
+								class={segmentLinkClass}
+								class:bg-white={isActive('/ranking')}
+								class:text-ink={isActive('/ranking')}
+								class:text-muted={!isActive('/ranking')}
+								class:shadow-sm={isActive('/ranking')}
+							>
+								{t('nav.ranking')}
+							</a>
+						</div>
+					{/if}
 					<a
 						href="/bookmarks"
 						aria-current={isActive('/bookmarks') ? 'page' : undefined}
@@ -85,26 +113,44 @@
 						{t('nav.notifications')}
 					</a>
 				{:else}
-					<a
-						href="/portfolio"
-						aria-current={isActive('/portfolio') ? 'page' : undefined}
-						class={linkClass}
-						class:border-brand-600={isActive('/portfolio')}
-						class:text-brand-700={isActive('/portfolio')}
-						class:text-ink={!isActive('/portfolio')}
-					>
-						{t('nav.explore')}
-					</a>
-					<a
-						href="/ranking"
-						aria-current={isActive('/ranking') ? 'page' : undefined}
-						class={linkClass}
-						class:border-brand-600={isActive('/ranking')}
-						class:text-brand-700={isActive('/ranking')}
-						class:text-ink={!isActive('/ranking')}
-					>
-						{t('nav.ranking')}
-					</a>
+					{#if isMainPage()}
+						<a
+							href="/portfolio"
+							aria-current={isActive('/portfolio') ? 'page' : undefined}
+							class={`${linkClass} text-ink`}
+						>
+							{t('nav.explore')}
+						</a>
+					{:else}
+						<div
+							class="flex items-center rounded-full"
+							class:bg-zinc-100={isExploreRankingActive()}
+							class:p-1={isExploreRankingActive()}
+						>
+							<a
+								href="/portfolio"
+								aria-current={isActive('/portfolio') ? 'page' : undefined}
+								class={segmentLinkClass}
+								class:bg-white={isActive('/portfolio')}
+								class:text-ink={isActive('/portfolio')}
+								class:text-muted={!isActive('/portfolio')}
+								class:shadow-sm={isActive('/portfolio')}
+							>
+								{t('nav.explore')}
+							</a>
+							<a
+								href="/ranking"
+								aria-current={isActive('/ranking') ? 'page' : undefined}
+								class={segmentLinkClass}
+								class:bg-white={isActive('/ranking')}
+								class:text-ink={isActive('/ranking')}
+								class:text-muted={!isActive('/ranking')}
+								class:shadow-sm={isActive('/ranking')}
+							>
+								{t('nav.ranking')}
+							</a>
+						</div>
+					{/if}
 					<a href="/login" class={`${linkClass} text-ink`}>{t('nav.login')}</a>
 					<a href="/register" class="btn-primary whitespace-nowrap">{t('nav.register')}</a>
 				{/if}
@@ -122,12 +168,16 @@
 					{#if user}
 						<a href="/dashboard" class={menuLinkClass}>{t('nav.dashboard')}</a>
 						<a href="/portfolio" class={menuLinkClass}>{t('nav.explore')}</a>
-						<a href="/ranking" class={menuLinkClass}>{t('nav.ranking')}</a>
+						{#if !isMainPage()}
+							<a href="/ranking" class={menuLinkClass}>{t('nav.ranking')}</a>
+						{/if}
 						<a href="/bookmarks" class={menuLinkClass}>{t('nav.bookmarks')}</a>
 						<a href="/notifications" class={menuLinkClass}>{t('nav.notifications')}</a>
 					{:else}
 						<a href="/portfolio" class={menuLinkClass}>{t('nav.explore')}</a>
-						<a href="/ranking" class={menuLinkClass}>{t('nav.ranking')}</a>
+						{#if !isMainPage()}
+							<a href="/ranking" class={menuLinkClass}>{t('nav.ranking')}</a>
+						{/if}
 						<a href="/login" class={menuLinkClass}>{t('nav.login')}</a>
 						<a href="/register" class={menuLinkClass}>{t('nav.register')}</a>
 					{/if}
