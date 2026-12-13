@@ -11,7 +11,7 @@
 		{#each data.rows as row (row.student.id)}
 			<a href={`/portfolio/${row.student.nim}`} class="block px-5 py-4 hover:bg-zinc-50">
 				<p class="font-bold text-zinc-950">{row.student.nama}</p>
-				<p class="text-sm text-zinc-600">{row.student.nim} · {row.student.programStudi}</p>
+				<p class="text-sm text-zinc-600">{row.student.nim} - {row.student.programStudi}</p>
 			</a>
 		{:else}
 			<p class="px-5 py-10 text-zinc-600">{t('bookmark.empty')}</p>

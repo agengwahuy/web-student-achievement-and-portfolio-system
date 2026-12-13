@@ -35,7 +35,7 @@
 		<div class="mt-8 divide-y divide-zinc-200 border-y border-zinc-200 bg-white">
 			{#each data.experiences as experience}
 				<div class="flex items-center justify-between gap-4 px-5 py-5">
-					<div><h2 class="font-bold text-zinc-950">{experience.nama}</h2><p class="mt-1 text-sm text-zinc-600">{experience.institusi} · {experience.tanggalMulai} - {experience.tanggalSelesai ?? 'Sekarang'}</p></div>
+					<div><h2 class="font-bold text-zinc-950">{experience.nama}</h2><p class="mt-1 text-sm text-zinc-600">{experience.institusi} - {experience.tanggalMulai} - {experience.tanggalSelesai ?? 'Sekarang'}</p></div>
 					<form method="POST" action="?/delete" use:enhance><input type="hidden" name="id" value={experience.id} /><button class="text-sm font-semibold text-red-700">Hapus</button></form>
 				</div>
 			{:else}<p class="px-5 py-8 text-zinc-600">Belum ada pengalaman.</p>{/each}

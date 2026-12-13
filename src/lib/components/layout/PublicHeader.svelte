@@ -14,7 +14,7 @@
 	}
 
 	const linkClass =
-		'whitespace-nowrap transition-colors hover:text-emerald-800 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-800';
+		'whitespace-nowrap border-b-2 border-transparent py-2 transition-colors hover:border-brand-600 hover:text-brand-700 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-500';
 	const menuLinkClass =
 		'rounded-md px-3 py-2 text-zinc-800 transition-colors hover:bg-zinc-100 focus-visible:outline-2 focus-visible:outline-emerald-800';
 </script>
@@ -26,7 +26,7 @@
 	>
 		<a
 			href="/"
-			class="shrink-0 whitespace-nowrap font-display text-[13px] font-extrabold text-zinc-950 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-800 sm:text-lg"
+			class="shrink-0 whitespace-nowrap font-display text-[13px] font-extrabold text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-500 sm:text-lg"
 		>
 			Student Achievement
 		</a>
@@ -34,29 +34,78 @@
 		<div class="flex items-center gap-1.5 sm:gap-4">
 			<div class="hidden items-center gap-4 text-sm font-semibold md:flex">
 				{#if user}
-					<a href="/dashboard" class={`${linkClass} text-zinc-700`}>{t('nav.dashboard')}</a>
+					<a
+						href="/dashboard"
+						aria-current={isActive('/dashboard') ? 'page' : undefined}
+						class={linkClass}
+						class:border-brand-600={isActive('/dashboard')}
+						class:text-brand-700={isActive('/dashboard')}
+						class:text-ink={!isActive('/dashboard')}
+					>
+						{t('nav.dashboard')}
+					</a>
 					<a
 						href="/portfolio"
 						aria-current={isActive('/portfolio') ? 'page' : undefined}
 						class={linkClass}
-						class:text-emerald-800={isActive('/portfolio')}
-						class:text-zinc-700={!isActive('/portfolio')}
+						class:border-brand-600={isActive('/portfolio')}
+						class:text-brand-700={isActive('/portfolio')}
+						class:text-ink={!isActive('/portfolio')}
 					>
 						{t('nav.explore')}
 					</a>
-					<a href="/bookmarks" class={`${linkClass} text-zinc-700`}>{t('nav.bookmarks')}</a>
-					<a href="/notifications" class={`${linkClass} text-zinc-700`}>{t('nav.notifications')}</a>
+					<a
+						href="/ranking"
+						aria-current={isActive('/ranking') ? 'page' : undefined}
+						class={linkClass}
+						class:border-brand-600={isActive('/ranking')}
+						class:text-brand-700={isActive('/ranking')}
+						class:text-ink={!isActive('/ranking')}
+					>
+						{t('nav.ranking')}
+					</a>
+					<a
+						href="/bookmarks"
+						aria-current={isActive('/bookmarks') ? 'page' : undefined}
+						class={linkClass}
+						class:border-brand-600={isActive('/bookmarks')}
+						class:text-brand-700={isActive('/bookmarks')}
+						class:text-ink={!isActive('/bookmarks')}
+					>
+						{t('nav.bookmarks')}
+					</a>
+					<a
+						href="/notifications"
+						aria-current={isActive('/notifications') ? 'page' : undefined}
+						class={linkClass}
+						class:border-brand-600={isActive('/notifications')}
+						class:text-brand-700={isActive('/notifications')}
+						class:text-ink={!isActive('/notifications')}
+					>
+						{t('nav.notifications')}
+					</a>
 				{:else}
 					<a
 						href="/portfolio"
 						aria-current={isActive('/portfolio') ? 'page' : undefined}
 						class={linkClass}
-						class:text-emerald-800={isActive('/portfolio')}
-						class:text-zinc-700={!isActive('/portfolio')}
+						class:border-brand-600={isActive('/portfolio')}
+						class:text-brand-700={isActive('/portfolio')}
+						class:text-ink={!isActive('/portfolio')}
 					>
 						{t('nav.explore')}
 					</a>
-					<a href="/login" class={`${linkClass} text-zinc-700`}>{t('nav.login')}</a>
+					<a
+						href="/ranking"
+						aria-current={isActive('/ranking') ? 'page' : undefined}
+						class={linkClass}
+						class:border-brand-600={isActive('/ranking')}
+						class:text-brand-700={isActive('/ranking')}
+						class:text-ink={!isActive('/ranking')}
+					>
+						{t('nav.ranking')}
+					</a>
+					<a href="/login" class={`${linkClass} text-ink`}>{t('nav.login')}</a>
 					<a href="/register" class="btn-primary whitespace-nowrap">{t('nav.register')}</a>
 				{/if}
 			</div>
@@ -73,10 +122,12 @@
 					{#if user}
 						<a href="/dashboard" class={menuLinkClass}>{t('nav.dashboard')}</a>
 						<a href="/portfolio" class={menuLinkClass}>{t('nav.explore')}</a>
+						<a href="/ranking" class={menuLinkClass}>{t('nav.ranking')}</a>
 						<a href="/bookmarks" class={menuLinkClass}>{t('nav.bookmarks')}</a>
 						<a href="/notifications" class={menuLinkClass}>{t('nav.notifications')}</a>
 					{:else}
 						<a href="/portfolio" class={menuLinkClass}>{t('nav.explore')}</a>
+						<a href="/ranking" class={menuLinkClass}>{t('nav.ranking')}</a>
 						<a href="/login" class={menuLinkClass}>{t('nav.login')}</a>
 						<a href="/register" class={menuLinkClass}>{t('nav.register')}</a>
 					{/if}

@@ -6,21 +6,21 @@
 	const t = useT();
 </script>
 
-<main class="flex min-h-[100dvh] items-center bg-zinc-50 px-4 py-10">
-	<section class="mx-auto w-full max-w-md rounded-lg border border-zinc-200 bg-white p-6 sm:p-8">
-		<h1 class="text-3xl font-bold text-zinc-950">{t('auth.signIn')}</h1>
-		<p class="mt-2 text-zinc-600">{t('auth.loginDescription')}</p>
+<main class="flex min-h-[calc(100dvh-4rem)] items-center bg-surface px-4 py-10">
+	<section class="surface-panel mx-auto w-full max-w-md p-6 sm:p-8">
+		<h1 class="text-3xl font-semibold text-ink">{t('auth.signIn')}</h1>
+		<p class="mt-2 text-muted">{t('auth.loginDescription')}</p>
 		<form method="POST" use:enhance class="mt-8 grid gap-5">
-			<label class="grid gap-2 text-sm font-semibold text-zinc-800">{t('auth.email')}
-				<input name="email" type="email" value={form?.values?.email ?? ''} class="rounded-md border border-zinc-300 px-3 py-2.5" required />
+			<label class="grid gap-2 text-sm font-semibold text-ink">{t('auth.email')}
+				<input name="email" type="email" value={form?.values?.email ?? ''} class="form-control" required />
 			</label>
-			<label class="grid gap-2 text-sm font-semibold text-zinc-800">{t('auth.password')}
-				<input name="password" type="password" class="rounded-md border border-zinc-300 px-3 py-2.5" required />
+			<label class="grid gap-2 text-sm font-semibold text-ink">{t('auth.password')}
+				<input name="password" type="password" class="form-control" required />
 			</label>
-			{#if form?.error}<p class="text-sm font-semibold text-red-700">{form.error}</p>{/if}
-			<button class="rounded-md bg-emerald-800 px-5 py-3 font-semibold text-white active:scale-[0.98]">{t('auth.signIn')}</button>
-			<a href="/register" class="text-sm font-semibold text-emerald-800">{t('auth.noAccount')}</a>
-			<a href="/forgot-password" class="text-sm font-semibold text-zinc-700">{t('auth.forgotPassword')}</a>
+			{#if form?.error}<p class="text-sm font-semibold text-rejected-fg">{form.error}</p>{/if}
+			<button class="btn-primary">{t('auth.signIn')}</button>
+			<a href="/register" class="text-sm font-semibold text-brand-600">{t('auth.noAccount')}</a>
+			<a href="/forgot-password" class="text-sm font-semibold text-ink">{t('auth.forgotPassword')}</a>
 		</form>
 	</section>
 </main>

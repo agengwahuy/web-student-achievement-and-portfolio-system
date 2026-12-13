@@ -3,6 +3,7 @@ import type { MessageKey } from './id';
 export const en: Record<MessageKey, string> = {
 	'nav.home': 'Home',
 	'nav.portfolio': 'Portfolio',
+	'nav.ranking': 'Ranking',
 	'nav.explore': 'Explore',
 	'nav.account': 'Account menu',
 	'nav.myProfile': 'My Profile',
@@ -82,6 +83,11 @@ export const en: Record<MessageKey, string> = {
 	'home.goDashboard': 'Go to dashboard',
 	'home.explorePortfolio': 'Explore portfolios',
 	'home.documentTitle': 'Student achievements',
+	'home.sampleName': 'Nadia Prameswari',
+	'home.sampleProgram': 'Informatics Engineering',
+	'home.sampleAchievementOne':
+		'First place, National Digital Innovation Competition',
+	'home.sampleAchievementTwo': 'Finalist, Indonesian Data Science Competition',
 	'auth.loginDescription':
 		'Sign in with a student, verifier, or administrator account.',
 	'auth.signIn': 'Sign in',

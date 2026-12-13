@@ -11,7 +11,7 @@
 </script>
 
 <svelte:head>
-	<title>{page.status} · Student Achievement</title>
+	<title>{page.status} - Student Achievement</title>
 </svelte:head>
 
 <main class="grid min-h-screen place-items-center px-6 py-16">

@@ -29,7 +29,7 @@
 					rel="noopener noreferrer nofollow"
 					class="mt-2 inline-block break-all font-semibold text-emerald-800"
 				>
-					{data.credentialHost} · {data.achievement.credentialUrl}
+					{data.credentialHost} - {data.achievement.credentialUrl}
 				</a>
 			{:else}
 				<p class="mt-2 text-sm text-red-700">Tautan kredensial tidak tersedia.</p>

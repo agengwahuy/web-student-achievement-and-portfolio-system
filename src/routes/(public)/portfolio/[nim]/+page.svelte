@@ -28,7 +28,7 @@
 </script>
 
 <svelte:head>
-	<title>{data.student.nama} · {t('nav.portfolio')}</title>
+	<title>{data.student.nama} - {t('nav.portfolio')}</title>
 </svelte:head>
 
 <main class="mx-auto max-w-5xl px-6 py-10">
@@ -50,7 +50,7 @@
 			{/if}
 		</div>
 		<div class="min-w-0 flex-1">
-			<p class="text-sm font-semibold text-emerald-800">{data.student.programStudi} · {data.student.fakultas}</p>
+			<p class="text-sm font-semibold text-emerald-800">{data.student.programStudi} - {data.student.fakultas}</p>
 			<h1 class="mt-1 text-4xl font-bold text-zinc-950">{data.student.nama}</h1>
 			{#if data.student.headline}
 				<p class="mt-2 text-lg text-zinc-700">{data.student.headline}</p>
@@ -94,7 +94,7 @@
 							<article class="px-5 py-5">
 								<h4 class="font-bold text-zinc-950">{row.achievement.namaKegiatan}</h4>
 								<p class="mt-1 text-sm text-zinc-600">
-									{levelLabel(row.achievement.tingkat)} · {row.achievement.penyelenggara} · {row.achievement.tanggalKegiatan}
+									{levelLabel(row.achievement.tingkat)} - {row.achievement.penyelenggara} - {row.achievement.tanggalKegiatan}
 									· {row.achievement.peringkat}
 								</p>
 								{#if row.achievement.deskripsi}
@@ -124,7 +124,7 @@
 				<article class="px-5 py-5">
 					<h3 class="font-bold text-zinc-950">{experience.nama}</h3>
 					<p class="mt-1 text-sm text-zinc-600">
-						{experience.institusi} · {experience.peran ?? experienceTypeLabel(experience.tipe)}
+						{experience.institusi} - {experience.peran ?? experienceTypeLabel(experience.tipe)}
 						· {experience.tanggalMulai} - {experience.tanggalSelesai ?? t('profile.currently')}
 					</p>
 					{#if experience.deskripsi}

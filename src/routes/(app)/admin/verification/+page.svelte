@@ -16,7 +16,7 @@
 			{#each data.rows as row}
 				<a href={`/admin/verification/${row.achievement.id}`} class="block px-5 py-5 hover:bg-zinc-50">
 					<p class="font-bold text-zinc-950">{row.achievement.namaKegiatan}</p>
-					<p class="mt-1 text-sm text-zinc-600">{row.student.nama} · {row.student.nim} · {row.achievement.tanggalKegiatan}</p>
+					<p class="mt-1 text-sm text-zinc-600">{row.student.nama} - {row.student.nim} - {row.achievement.tanggalKegiatan}</p>
 					{#if row.credentialHost}
 						<p class="mt-1 text-xs text-zinc-600">Domain kredensial: {row.credentialHost}</p>
 					{/if}

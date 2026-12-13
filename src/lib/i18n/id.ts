@@ -1,6 +1,7 @@
 export const id = {
 	'nav.home': 'Beranda',
 	'nav.portfolio': 'Portofolio',
+	'nav.ranking': 'Ranking',
 	'nav.explore': 'Jelajahi',
 	'nav.account': 'Menu akun',
 	'nav.myProfile': 'Profil saya',
@@ -80,6 +81,10 @@ export const id = {
 	'home.goDashboard': 'Ke Dashboard',
 	'home.explorePortfolio': 'Jelajahi portofolio',
 	'home.documentTitle': 'Mahasiswa Berprestasi',
+	'home.sampleName': 'Nadia Prameswari',
+	'home.sampleProgram': 'Teknik Informatika',
+	'home.sampleAchievementOne': 'Juara 1 Lomba Inovasi Digital Nasional',
+	'home.sampleAchievementTwo': 'Finalis Kompetisi Data Sains Indonesia',
 	'auth.loginDescription':
 		'Gunakan akun mahasiswa, verifikator, atau administrator.',
 	'auth.signIn': 'Masuk',
@@ -143,7 +148,8 @@ export const id = {
 	'document.other': 'Lainnya',
 	'portfolio.directoryTitle': 'Jelajahi mahasiswa · Student Achievement',
 	'portfolio.directory': 'Direktori mahasiswa',
-	'portfolio.description': 'Temukan portofolio mahasiswa yang dibagikan secara publik.',
+	'portfolio.description':
+		'Temukan portofolio mahasiswa yang dibagikan secara publik.',
 	'portfolio.searchHint': 'Cari nama, NIM, atau program studi',
 	'portfolio.searchPlaceholder': 'Nama, NIM, atau program studi',
 	'portfolio.search': 'Cari',

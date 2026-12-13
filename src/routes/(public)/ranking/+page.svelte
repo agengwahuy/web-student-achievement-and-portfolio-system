@@ -5,20 +5,20 @@
 	const t = useT();
 </script>
 
-<main class="mx-auto max-w-5xl px-6 py-10">
-	<h1 class="text-3xl font-bold text-zinc-950">{t('ranking.heading')}</h1>
-	<div class="mt-6 divide-y divide-zinc-200 border-y border-zinc-200 bg-white">
+<main class="mx-auto max-w-5xl px-4 py-10 sm:px-6">
+	<h1 class="text-3xl font-semibold text-ink">{t('ranking.heading')}</h1>
+	<div class="mt-6 divide-y divide-line border-y border-line bg-paper">
 		{#each data.rows as row (row.id)}
-			<a href={`/portfolio/${row.nim}`} class="flex items-center gap-4 px-5 py-4 hover:bg-zinc-50">
-				<span class="w-8 text-lg font-bold text-emerald-800">{row.position}</span>
+			<a href={`/portfolio/${row.nim}`} class="flex min-h-14 items-center gap-4 px-5 py-4 hover:bg-surface">
+				<span class="w-8 text-lg font-semibold text-brand-700">{row.position}</span>
 				<div>
-					<p class="font-bold text-zinc-950">{row.name}</p>
-					<p class="text-sm text-zinc-600">{row.nim} · {row.studyProgram}</p>
+					<p class="font-semibold text-ink">{row.name}</p>
+					<p class="text-sm text-muted">{row.nim} - {row.studyProgram}</p>
 				</div>
-				<span class="ml-auto text-sm font-semibold text-zinc-700">{t('ranking.achievementCount', { count: row.verifiedCount })}</span>
+				<span class="ml-auto text-sm font-semibold text-ink">{t('ranking.achievementCount', { count: row.verifiedCount })}</span>
 			</a>
 		{:else}
-			<p class="px-5 py-10 text-zinc-600">{t('ranking.empty')}</p>
+			<p class="px-5 py-10 text-muted">{t('ranking.empty')}</p>
 		{/each}
 	</div>
 </main>

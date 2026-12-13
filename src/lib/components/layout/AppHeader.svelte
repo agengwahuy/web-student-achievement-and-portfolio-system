@@ -15,7 +15,7 @@
 	}
 
 	const desktopLinkClass =
-		'whitespace-nowrap transition-colors hover:text-emerald-800 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-800';
+		'whitespace-nowrap border-b-2 border-transparent py-2 transition-colors hover:border-brand-600 hover:text-brand-700 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-500';
 	const menuLinkClass =
 		'rounded-md px-3 py-2 text-zinc-800 transition-colors hover:bg-zinc-100 focus-visible:outline-2 focus-visible:outline-emerald-800';
 </script>
@@ -27,7 +27,7 @@
 	>
 		<a
 			href="/dashboard"
-			class="shrink-0 whitespace-nowrap font-display text-[13px] font-extrabold text-zinc-950 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-800 sm:text-lg"
+			class="shrink-0 whitespace-nowrap font-display text-[13px] font-extrabold text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-500 sm:text-lg"
 		>
 			Student Achievement
 		</a>
@@ -38,8 +38,9 @@
 					href="/dashboard"
 					aria-current={isActive('/dashboard') ? 'page' : undefined}
 					class={desktopLinkClass}
-					class:text-emerald-800={isActive('/dashboard')}
-					class:text-zinc-700={!isActive('/dashboard')}
+					class:border-brand-600={isActive('/dashboard')}
+					class:text-brand-700={isActive('/dashboard')}
+					class:text-ink={!isActive('/dashboard')}
 				>
 					{t('nav.dashboard')}
 				</a>
@@ -47,8 +48,9 @@
 					href="/portfolio"
 					aria-current={isActive('/portfolio') ? 'page' : undefined}
 					class={desktopLinkClass}
-					class:text-emerald-800={isActive('/portfolio')}
-					class:text-zinc-700={!isActive('/portfolio')}
+					class:border-brand-600={isActive('/portfolio')}
+					class:text-brand-700={isActive('/portfolio')}
+					class:text-ink={!isActive('/portfolio')}
 				>
 					{t('nav.explore')}
 				</a>
@@ -57,23 +59,46 @@
 						href="/admin/verification"
 						aria-current={isActive('/admin/verification') ? 'page' : undefined}
 						class={desktopLinkClass}
-						class:text-emerald-800={isActive('/admin/verification')}
-						class:text-zinc-700={!isActive('/admin/verification')}
+						class:border-brand-600={isActive('/admin/verification')}
+						class:text-brand-700={isActive('/admin/verification')}
+						class:text-ink={!isActive('/admin/verification')}
 					>
 						{t('nav.verification')}
 					</a>
 					{#if user.role === 'admin'}
-						<a href="/admin/students" class={`${desktopLinkClass} text-zinc-700`}>{t('nav.students')}</a>
-						<a href="/admin/users" class={`${desktopLinkClass} text-zinc-700`}>{t('nav.users')}</a>
-						<a href="/admin/activity" class={`${desktopLinkClass} text-zinc-700`}>Aktivitas</a>
+						<a
+							href="/admin/students"
+							aria-current={isActive('/admin/students') ? 'page' : undefined}
+							class={desktopLinkClass}
+							class:border-brand-600={isActive('/admin/students')}
+							class:text-brand-700={isActive('/admin/students')}
+							class:text-ink={!isActive('/admin/students')}
+						>{t('nav.students')}</a>
+						<a
+							href="/admin/users"
+							aria-current={isActive('/admin/users') ? 'page' : undefined}
+							class={desktopLinkClass}
+							class:border-brand-600={isActive('/admin/users')}
+							class:text-brand-700={isActive('/admin/users')}
+							class:text-ink={!isActive('/admin/users')}
+						>{t('nav.users')}</a>
+						<a
+							href="/admin/activity"
+							aria-current={isActive('/admin/activity') ? 'page' : undefined}
+							class={desktopLinkClass}
+							class:border-brand-600={isActive('/admin/activity')}
+							class:text-brand-700={isActive('/admin/activity')}
+							class:text-ink={!isActive('/admin/activity')}
+						>Aktivitas</a>
 					{/if}
 				{:else}
 					<a
 						href="/bookmarks"
 						aria-current={isActive('/bookmarks') ? 'page' : undefined}
 						class={desktopLinkClass}
-						class:text-emerald-800={isActive('/bookmarks')}
-						class:text-zinc-700={!isActive('/bookmarks')}
+						class:border-brand-600={isActive('/bookmarks')}
+						class:text-brand-700={isActive('/bookmarks')}
+						class:text-ink={!isActive('/bookmarks')}
 					>
 						{t('nav.bookmarks')}
 					</a>
@@ -81,13 +106,14 @@
 						href="/notifications"
 						aria-current={isActive('/notifications') ? 'page' : undefined}
 						class={`${desktopLinkClass} relative`}
-						class:text-emerald-800={isActive('/notifications')}
-						class:text-zinc-700={!isActive('/notifications')}
+						class:border-brand-600={isActive('/notifications')}
+						class:text-brand-700={isActive('/notifications')}
+						class:text-ink={!isActive('/notifications')}
 					>
 						{t('nav.notifications')}
 						{#if unreadCount > 0}
 							<span
-								class="ml-1 inline-flex min-w-5 justify-center rounded-full bg-emerald-800 px-1 text-xs text-white"
+								class="ml-1 inline-flex min-w-5 justify-center rounded-full bg-brand-600 px-1 text-xs text-white"
 							>
 								{unreadCount}
 							</span>

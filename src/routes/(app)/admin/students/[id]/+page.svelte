@@ -8,7 +8,7 @@
 	<article class="mx-auto max-w-4xl">
 		<div class="rounded-lg border border-zinc-200 bg-white p-6">
 			<h1 class="text-3xl font-bold text-zinc-950">{data.student.nama}</h1>
-			<p class="mt-2 text-zinc-600">{data.student.programStudi} · {data.student.fakultas}</p>
+			<p class="mt-2 text-zinc-600">{data.student.programStudi} - {data.student.fakultas}</p>
 			<form method="POST" action="?/updateNim" use:enhance class="mt-5 flex max-w-md items-end gap-3">
 				<label class="grid flex-1 gap-2 text-sm font-semibold text-zinc-800">NIM
 					<input name="nim" value={data.student.nim} inputmode="numeric" class="rounded-md border border-zinc-300 px-3 py-2.5" />

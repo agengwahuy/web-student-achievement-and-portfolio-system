@@ -58,21 +58,22 @@
 	}
 </script>
 
-<form method="POST" enctype="multipart/form-data" use:enhance class="mt-6 grid gap-5">
-	<FormField label={t('form.activityName')} error={fieldError('namaKegiatan')}>
-		<input
-			name="namaKegiatan"
-			value={fieldValue('namaKegiatan', achievement?.namaKegiatan ?? '')}
-			class="rounded-md border border-zinc-300 px-3 py-2.5"
-			required
-		/>
-	</FormField>
-	<div class="grid gap-5 sm:grid-cols-2">
+<form method="POST" enctype="multipart/form-data" use:enhance class="mt-8 grid max-w-[36rem] gap-12">
+	<fieldset class="grid gap-5">
+		<legend class="mb-5 text-xl font-semibold text-ink">Data kegiatan</legend>
+		<FormField label={t('form.activityName')} error={fieldError('namaKegiatan')}>
+			<input
+				name="namaKegiatan"
+				value={fieldValue('namaKegiatan', achievement?.namaKegiatan ?? '')}
+				class="form-control"
+				required
+			/>
+		</FormField>
 		<FormField label={t('form.level')} error={fieldError('tingkat')}>
 			<select
 				name="tingkat"
 				value={fieldValue('tingkat', achievement?.tingkat ?? 'campus')}
-				class="rounded-md border border-zinc-300 px-3 py-2.5"
+				class="form-control"
 			>
 				<option value="campus">{t('level.campus')}</option>
 				<option value="city">{t('level.city')}</option>
@@ -85,7 +86,7 @@
 			<select
 				name="categoryId"
 				value={fieldValue('categoryId', String(achievement?.categoryId ?? categories[0]?.id ?? ''))}
-				class="rounded-md border border-zinc-300 px-3 py-2.5"
+				class="form-control"
 				required
 			>
 				{#each categories as category (category.id)}
@@ -97,7 +98,7 @@
 			<input
 				name="penyelenggara"
 				value={fieldValue('penyelenggara', achievement?.penyelenggara ?? '')}
-				class="rounded-md border border-zinc-300 px-3 py-2.5"
+				class="form-control"
 				required
 			/>
 		</FormField>
@@ -106,7 +107,7 @@
 				name="tanggalKegiatan"
 				type="date"
 				value={fieldValue('tanggalKegiatan', achievement?.tanggalKegiatan ?? '')}
-				class="rounded-md border border-zinc-300 px-3 py-2.5"
+				class="form-control"
 				required
 			/>
 		</FormField>
@@ -115,68 +116,71 @@
 				name="peringkat"
 				value={fieldValue('peringkat', achievement?.peringkat ?? '')}
 				placeholder="Juara 1"
-				class="rounded-md border border-zinc-300 px-3 py-2.5"
+				class="form-control"
 				required
 			/>
 		</FormField>
-	</div>
-	<FormField label={t('form.credentialUrl')} error={fieldError('credentialUrl')}>
-		<input
-			name="credentialUrl"
-			type="url"
-			value={fieldValue('credentialUrl', achievement?.credentialUrl ?? '')}
-			maxlength="500"
-			placeholder="https://..."
-			class="rounded-md border border-zinc-300 px-3 py-2.5"
-			required
-		/>
-	</FormField>
-	<FormField label={t('form.credentialId')} error={fieldError('credentialId')}>
-		<input
-			name="credentialId"
-			value={fieldValue('credentialId', achievement?.credentialId ?? '')}
-			maxlength="100"
-			class="rounded-md border border-zinc-300 px-3 py-2.5"
-		/>
-	</FormField>
-	<FormField label={t('form.certificate')} error={fieldError('certificate')}>
-		<input
-			name="certificate"
-			type="file"
-			accept="application/pdf,image/jpeg,image/png,image/webp"
-			required={certificateRequired}
-			class="rounded-md border border-zinc-300 p-2"
-		/>
-		{#if achievement && !certificateRequired}
-			<p class="text-xs font-normal text-zinc-600">{t('form.keepOldCertificate')}</p>
-		{/if}
-	</FormField>
-	<FormField label={t('form.authenticity')} error={fieldError('declaration')}>
-		<span class="flex items-start gap-2 font-normal">
+	</fieldset>
+	<fieldset class="grid gap-5">
+		<legend class="mb-5 text-xl font-semibold text-ink">Bukti</legend>
+		<FormField label={t('form.credentialUrl')} error={fieldError('credentialUrl')}>
 			<input
-				type="checkbox"
-				name="declaration"
-				checked={fieldValue('declaration', '') === 'on'}
+				name="credentialUrl"
+				type="url"
+				value={fieldValue('credentialUrl', achievement?.credentialUrl ?? '')}
+				maxlength="500"
+				placeholder="https://..."
+				class="form-control"
 				required
-				class="mt-1 h-4 w-4"
 			/>
-			{t('form.authenticityText')}
-		</span>
-	</FormField>
-	{#if includeDescription}
-		<FormField label={t('form.description')} error={fieldError('deskripsi')}>
-			<textarea
-				name="deskripsi"
-				rows="4"
-				maxlength="2000"
-				class="rounded-md border border-zinc-300 px-3 py-2.5"
-			>{fieldValue('deskripsi', achievement?.deskripsi ?? '')}</textarea>
 		</FormField>
-	{/if}
+		<FormField label={t('form.credentialId')} error={fieldError('credentialId')}>
+			<input
+				name="credentialId"
+				value={fieldValue('credentialId', achievement?.credentialId ?? '')}
+				maxlength="100"
+				class="form-control"
+			/>
+		</FormField>
+		<FormField label={t('form.certificate')} error={fieldError('certificate')}>
+			<input
+				name="certificate"
+				type="file"
+				accept="application/pdf,image/jpeg,image/png,image/webp"
+				required={certificateRequired}
+				class="form-control p-2"
+			/>
+			{#if achievement && !certificateRequired}
+				<p class="text-xs font-normal text-muted">{t('form.keepOldCertificate')}</p>
+			{/if}
+		</FormField>
+		<FormField label={t('form.authenticity')} error={fieldError('declaration')}>
+			<span class="flex items-start gap-2 font-normal">
+				<input
+					type="checkbox"
+					name="declaration"
+					checked={fieldValue('declaration', '') === 'on'}
+					required
+					class="mt-1 h-4 w-4"
+				/>
+				{t('form.authenticityText')}
+			</span>
+		</FormField>
+		{#if includeDescription}
+			<FormField label={t('form.description')} error={fieldError('deskripsi')}>
+				<textarea
+					name="deskripsi"
+					rows="4"
+					maxlength="2000"
+					class="form-control min-h-[120px]"
+				>{fieldValue('deskripsi', achievement?.deskripsi ?? '')}</textarea>
+			</FormField>
+		{/if}
+	</fieldset>
 	{#if errors?.form}
 		<p class="text-sm font-semibold text-red-700">{errors.form[0]}</p>
 	{/if}
-	<button class="w-fit rounded-md bg-emerald-800 px-5 py-3 font-semibold text-white">
+	<button class="btn-primary w-fit">
 		{submitLabel}
 	</button>
 </form>

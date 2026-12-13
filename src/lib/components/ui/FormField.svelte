@@ -5,10 +5,10 @@
 		$props();
 </script>
 
-<label class="grid gap-2 text-sm font-semibold text-zinc-800">
+<label class="grid gap-2 text-sm font-semibold text-ink">
 	<span>{label}</span>
 	{@render children()}
 	{#if error}
-		<span class="font-normal text-red-700">{error}</span>
+		<span class="font-normal text-rejected-fg">{error}</span>
 	{/if}
 </label>

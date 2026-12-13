@@ -51,7 +51,7 @@
 		<div class="mt-6 divide-y divide-zinc-200 border-y border-zinc-200 bg-white">
 			{#each data.achievements as achievement (achievement.id)}
 				<a href={`/achievements/${achievement.id}`} class="block px-5 py-5 hover:bg-zinc-50">
-					<div class="flex justify-between gap-4"><div><h2 class="font-bold text-zinc-950">{achievement.namaKegiatan}</h2><p class="mt-1 text-sm text-zinc-600">{achievement.penyelenggara} · {achievement.tanggalKegiatan}</p></div><StatusBadge status={achievement.status} /></div>
+					<div class="flex justify-between gap-4"><div><h2 class="font-bold text-zinc-950">{achievement.namaKegiatan}</h2><p class="mt-1 text-sm text-zinc-600">{achievement.penyelenggara} - {achievement.tanggalKegiatan}</p></div><StatusBadge status={achievement.status} /></div>
 				</a>
 			{:else}<p class="px-5 py-10 text-zinc-600">{t('achievements.empty')}</p>{/each}
 		</div>
