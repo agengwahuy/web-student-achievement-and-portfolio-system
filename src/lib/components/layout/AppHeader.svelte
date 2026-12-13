@@ -26,7 +26,7 @@
 		aria-label="Main navigation"
 	>
 		<a
-			href="/dashboard"
+			href="/"
 			class="shrink-0 whitespace-nowrap font-display text-[13px] font-extrabold text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-500 sm:text-lg"
 		>
 			Student Achievement

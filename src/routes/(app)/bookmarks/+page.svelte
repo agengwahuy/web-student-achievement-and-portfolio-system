@@ -5,16 +5,19 @@
 	const t = useT();
 </script>
 
-<main class="mx-auto max-w-5xl px-6 py-10">
-	<h1 class="text-3xl font-bold text-zinc-950">{t('bookmark.heading')}</h1>
-	<div class="mt-6 divide-y divide-zinc-200 border-y border-zinc-200 bg-white">
+<section class="mx-auto max-w-6xl px-6 py-12">
+	<h1 class="text-3xl font-semibold text-ink">{t('bookmark.heading')}</h1>
+	<div class="surface-panel mt-6 divide-y divide-line">
 		{#each data.rows as row (row.student.id)}
-			<a href={`/portfolio/${row.student.nim}`} class="block px-5 py-4 hover:bg-zinc-50">
-				<p class="font-bold text-zinc-950">{row.student.nama}</p>
-				<p class="text-sm text-zinc-600">{row.student.nim} - {row.student.programStudi}</p>
+			<a
+				href={`/portfolio/${row.student.nim}`}
+				class="block px-5 py-4 transition hover:bg-surface"
+			>
+				<p class="font-semibold text-ink">{row.student.nama}</p>
+				<p class="text-sm text-muted">{row.student.nim} - {row.student.programStudi}</p>
 			</a>
 		{:else}
-			<p class="px-5 py-10 text-zinc-600">{t('bookmark.empty')}</p>
+			<p class="px-5 py-10 text-muted">{t('bookmark.empty')}</p>
 		{/each}
 	</div>
-</main>
+</section>

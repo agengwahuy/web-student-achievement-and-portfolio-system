@@ -5,11 +5,14 @@
 	const t = useT();
 </script>
 
-<main class="mx-auto max-w-5xl px-4 py-10 sm:px-6">
+<section class="mx-auto max-w-6xl px-6 py-12">
 	<h1 class="text-3xl font-semibold text-ink">{t('ranking.heading')}</h1>
-	<div class="mt-6 divide-y divide-line border-y border-line bg-paper">
+	<div class="surface-panel mt-6 divide-y divide-line">
 		{#each data.rows as row (row.id)}
-			<a href={`/portfolio/${row.nim}`} class="flex min-h-14 items-center gap-4 px-5 py-4 hover:bg-surface">
+			<a
+				href={`/portfolio/${row.nim}`}
+				class="flex min-h-14 items-center gap-4 px-5 py-4 transition hover:bg-surface"
+			>
 				<span class="w-8 text-lg font-semibold text-brand-700">{row.position}</span>
 				<div>
 					<p class="font-semibold text-ink">{row.name}</p>
@@ -21,4 +24,4 @@
 			<p class="px-5 py-10 text-muted">{t('ranking.empty')}</p>
 		{/each}
 	</div>
-</main>
+</section>
