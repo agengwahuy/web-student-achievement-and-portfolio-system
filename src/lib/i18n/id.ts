@@ -31,6 +31,7 @@ export const id = {
 	'dashboard.totalStudents': 'Total mahasiswa',
 	'achievements.heading': 'Daftar pencapaian',
 	'achievements.add': 'Tambah prestasi',
+	'achievements.export': 'Ekspor Excel',
 	'achievements.search': 'Cari',
 	'achievements.category': 'Kategori',
 	'achievements.level': 'Tingkat',

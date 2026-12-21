@@ -33,6 +33,7 @@ export const en: Record<MessageKey, string> = {
 	'dashboard.totalStudents': 'Total students',
 	'achievements.heading': 'Achievement list',
 	'achievements.add': 'Add achievement',
+	'achievements.export': 'Export Excel',
 	'achievements.search': 'Search',
 	'achievements.category': 'Category',
 	'achievements.level': 'Level',
